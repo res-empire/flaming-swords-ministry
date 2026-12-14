@@ -1128,3 +1128,46 @@ html.js .card.rv.in:hover{
     text-align: center;
   }
 }
+
+/* ===== FIXES FROM PDF INSPECTION ===== */
+.head.center h2::after {
+  margin: 20px auto 0;
+}
+
+/* Prevent blank sections if reveal observer misses */
+html.js .rv {
+  opacity: 1;
+  transform: none;
+}
+html.js .rv-img {
+  clip-path: none;
+}
+
+/* Event card spacing & no collapse */
+.event {
+  position: relative;
+  margin-top: -90px;
+  z-index: 5;
+  padding-bottom: 16px;
+}
+.ev {
+  min-height: 180px;
+  overflow: visible;
+  align-items: center;
+}
+.ev-media,
+.ev-thumb {
+  min-height: 112px;
+  height: 112px;
+}
+.event + .sec {
+  padding-top: 96px;
+}
+
+/* Keep footer clean */
+.site-footer .footer-bottom .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
