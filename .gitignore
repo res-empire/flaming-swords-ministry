@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.env
+.env.local
+node_modules/
+dist/
+build/
+*.log
+*.mp4
+*.mov
+*.zip
