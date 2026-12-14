@@ -1028,3 +1028,103 @@ html.js .card.rv.in:hover{
   .cur{display:none}
   h2::after{width:84px;transition:none}
 }
+
+/* ===== MOBILE CENTRALIZATION & POLISH ===== */
+@media (max-width: 860px) {
+  .hero .wrap,
+  .hero h1,
+  .hero p.sub,
+  .hero .eyebrow,
+  .hero .ctas {
+    text-align: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ev {
+    text-align: center;
+  }
+  .ev-actions {
+    justify-content: center;
+  }
+  .ev-cd {
+    justify-content: center;
+  }
+  .cd {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .svc-left,
+  .svc-left h2,
+  .svc-left .lead {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .svc-left .rv {
+    display: flex;
+    justify-content: center;
+  }
+
+  .svc-item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .rhy div {
+    border-left: 0;
+    border-top: 3px solid var(--gold);
+    padding: 16px 0 0;
+    text-align: center;
+  }
+
+  .head,
+  .head.center,
+  .series-grid .post .bd,
+  .post .bd {
+    text-align: center;
+  }
+
+  .split > div {
+    text-align: center;
+  }
+  .split .rv {
+    display: flex;
+    justify-content: center;
+  }
+
+  .quote p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-cta-inner,
+  .footer-cta h3,
+  .footer-cta p,
+  .footer-brand,
+  .footer-col,
+  .footer-bottom .wrap {
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-cta-actions {
+    align-items: center;
+  }
+  .footer-brand .logo {
+    justify-content: center;
+  }
+  .social-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 620px) {
+  .svc-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav .links a {
+    text-align: center;
+  }
+}
