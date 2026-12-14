@@ -29,25 +29,195 @@
 
 <main>
 <!-- HOME -->
+<!-- HOME -->
 <section class="view" id="v-home">
-<div class="hero"><div class="pimg" data-speed=".2" style="background-image:url(images/hero.jpg)"></div><div class="rays"></div><div class="embers" id="em" aria-hidden="true"></div><div class="wrap">
-<div><h1>The undiluted Word. The fire of the Spirit. The love of Christ.</h1>
-<p class="sub">Beloved of God, you are welcome here. Flaming Swords Ministry is a non-denominational outreach movement taking the Gospel across the globe, drawing men closer to God through Household Prayer, and showing Christ’s love to the needy.</p>
-<div class="ctas"><a class="btn wa" href="#" data-wa>Join our WhatsApp Community</a><a class="btn ghost" href="#live">Watch live</a></div></div>
-<svg class="sword" viewBox="0 0 300 420" aria-hidden="true"><g class="flame"><path d="M150 12c10 40 62 58 62 112a62 62 0 01-124 0c0-30 18-42 24-64 12 12 18 24 24 30 6-28 8-52 14-78z" fill="#E6C976" opacity=".95"/><path d="M150 60c6 24 34 34 34 66a34 34 0 01-68 0c0-18 10-26 14-38 8 8 12 14 16 18 4-16 2-30 4-46z" fill="#fff" opacity=".9"/></g><path d="M150 150l16 170h-32z" fill="#F3F5FB"/><path d="M150 150v170" stroke="#C8A24A" stroke-width="2"/><path d="M92 320h116v16H92z" fill="#C8A24A"/><path d="M142 336h16v54h-16z" fill="#E6C976"/><circle cx="150" cy="398" r="11" fill="#C8A24A"/></svg>
-</div></div>
-<div class="wrap event"><div class="ev">
-<div><span class="tag">Upcoming event</span><h3>Mega Worship Summit</h3><p class="lead" style="margin:0">A worship, praise and prayer atmosphere, held every three months. Come ready to meet God.</p></div>
-<div id="cd"></div></div></div>
-<div class="wrap"><div class="rhy" style="margin-bottom:112px">
-<div><b>5:30 AM daily</b><span>Holy Ghost Hub. Thirty minutes to wait and pray in the Holy Spirit before you step out.</span></div>
-<div><b>Wed &amp; Thu, 9:00 PM</b><span>Household Prayer Chamber on WhatsApp and Mixlr Live, in Nigerian time.</span></div>
-<div><b>Saturdays, 9–11 AM</b><span>School of the Holy Spirit Bible Institute for children, teenagers and youths.</span></div>
-</div></div>
-<div class="rib" id="rib" aria-hidden="true"></div>
-<div class="sec alt"><div class="wrap split"><div class="rv-img"><div class="pimg" data-speed=".1" style="background-image:url(images/outreach.jpg)"></div></div>
-<div><h2>Love you can touch</h2><p class="lead">We give out foodstuffs, scholarships and trainings to the less privileged, because the love of Christ meets both the physical and the spiritual need.</p><div class="rv" style="margin-top:28px"><a class="btn" href="#mandates">Explore our mandates</a></div></div></div></div>
-<div class="quote"><div class="pimg" data-speed=".12" style="background-image:url(images/prayer.jpg)"></div><div class="wrap"><p>“Nay, in all these things we are more than conquerors through him that loved us.”</p><span>Romans 8:37 (KJV) · Our October theme: I am more than a conqueror</span></div></div>
+  <!-- HERO: deep transparent bg image + existing content -->
+  <div class="hero">
+    <div class="pimg" data-speed=".2" style="background-image:url(images/hero.jpg)"></div>
+    <div class="hero-overlay"></div>
+    <div class="rays"></div>
+    <div class="embers" id="em" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">HOUSEHOLD PRAYER · MEGA WORSHIP · SOSBI</span>
+        <h1>The undiluted Word. The fire of the Spirit. The love of Christ.</h1>
+        <p class="sub">Beloved of God, you are welcome here. Flaming Swords Ministry is a non-denominational outreach movement taking the Gospel across the globe, drawing men closer to God through Household Prayer, and showing Christ’s love to the needy.</p>
+        <div class="ctas">
+          <a class="btn wa" href="#" data-wa>Join our WhatsApp Community</a>
+          <a class="btn ghost" href="#live">Watch live</a>
+        </div>
+      </div>
+      <svg class="sword" viewBox="0 0 300 420" aria-hidden="true">
+        <g class="flame">
+          <path d="M150 12c10 40 62 58 62 112a62 62 0 01-124 0c0-30 18-42 24-64 12 12 18 24 24 30 6-28 8-52 14-78z" fill="#E6C976" opacity=".95"/>
+          <path d="M150 60c6 24 34 34 34 66a34 34 0 01-68 0c0-18 10-26 14-38 8 8 12 14 16 18 4-16 2-30 4-46z" fill="#fff" opacity=".9"/>
+        </g>
+        <path d="M150 150l16 170h-32z" fill="#F3F5FB"/>
+        <path d="M150 150v170" stroke="#C8A24A" stroke-width="2"/>
+        <path d="M92 320h116v16H92z" fill="#C8A24A"/>
+        <path d="M142 336h16v54h-16z" fill="#E6C976"/>
+        <circle cx="150" cy="398" r="11" fill="#C8A24A"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- OVERLAPPING EVENT POP-UP CARD (like reference "Join Sunday Live Stream") -->
+  <div class="wrap event">
+    <div class="ev">
+      <div class="ev-media">
+        <div class="ev-thumb" style="background-image:url(images/mws.jpg)"></div>
+      </div>
+      <div class="ev-body">
+        <span class="tag">Next Edition · February 2027</span>
+        <h3>Mega Worship Summit (MWS)</h3>
+        <p class="lead" style="margin:8px 0 0">A worship, praise and prayer atmosphere held every 3 months. Come and worship the God of Multiplication.</p>
+        <div class="ev-actions">
+          <a class="btn sm wa" href="#" data-wa>Join Community</a>
+          <a class="btn sm ghost-dark" href="#mandates">Our Mandates</a>
+        </div>
+      </div>
+      <div id="cd" class="ev-cd"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WHAT WE DO / 6 MANDATES (2-column like reference "We Love Serving") -->
+  <div class="sec">
+    <div class="wrap split-svc">
+      <div class="svc-left">
+        <span class="kicker">OUR MANDATES</span>
+        <h2>Called to Reach, Pray, Worship &amp; Restore</h2>
+        <p class="lead">On June 18th, 2023, the Lord called Flaming Swords Ministry through the 3 Branch (Eka Meta). Today we walk in six mandates that touch the classroom, the prayer altar, the marketplace, the needy, and dying assemblies.</p>
+        <div class="rv" style="margin-top:28px">
+          <a class="btn" href="#mandates">Explore All Six Mandates</a>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <a class="svc-item" href="#mandates">
+          <span class="svc-ic"><svg><use href="#flame"/></svg></span>
+          <b>SOSBI</b>
+          <small>School of the Holy Spirit Bible Institute for children, teens &amp; youths.</small>
+        </a>
+        <a class="svc-item" href="#mandates">
+          <span class="svc-ic"><svg><use href="#play"/></svg></span>
+          <b>HGH</b>
+          <small>Holy Ghost Hub — daily 5:30 AM waiting &amp; praying in the Spirit.</small>
+        </a>
+        <a class="svc-item" href="#live">
+          <span class="svc-ic"><svg><use href="#flame"/></svg></span>
+          <b>HPC</b>
+          <small>Household Prayer Chamber — Wed &amp; Thu 9:00 PM on WhatsApp &amp; Mixlr.</small>
+        </a>
+        <a class="svc-item" href="#mandates">
+          <span class="svc-ic"><svg><use href="#mws-ico"/></svg></span>
+          <b>MWS</b>
+          <small>Mega Worship Summit — quarterly worship, praise &amp; miracles.</small>
+        </a>
+        <a class="svc-item" href="#mandates">
+          <span class="svc-ic"><svg><use href="#mail-ico"/></svg></span>
+          <b>Needy Outreach</b>
+          <small>Foodstuffs, scholarships &amp; training showing Christ’s love.</small>
+        </a>
+        <a class="svc-item" href="#mandates">
+          <span class="svc-ic"><svg><use href="#dn"/></svg></span>
+          <b>Revamping Assemblies</b>
+          <small>Restoring fresh fire, prayer &amp; purpose to dry assemblies.</small>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY RHYTHM STRIP -->
+  <div class="sec alt" style="padding:72px 0">
+    <div class="wrap">
+      <div class="rhy" style="margin-top:0">
+        <div><b>5:30 AM daily</b><span>Holy Ghost Hub. Thirty minutes to wait and pray in the Holy Spirit before you step out.</span></div>
+        <div><b>Wed &amp; Thu, 9:00 PM</b><span>Household Prayer Chamber on WhatsApp and Mixlr Live, in Nigerian time.</span></div>
+        <div><b>Saturdays, 9–11 AM</b><span>School of the Holy Spirit Bible Institute for children, teenagers and youths.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rib" id="rib" aria-hidden="true"></div>
+
+  <!-- SECTION 3: SPIRIT-FILLED RESOURCES (3-card Current Series style) -->
+  <div class="sec">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">FEED YOUR SPIRIT DAILY</span>
+        <h2>Spirit-Filled Resources</h2>
+        <p class="lead" style="margin-left:auto;margin-right:auto">Catch up on our latest podcasts, devotionals, and spirit-filled teachings for prayer, purpose, and everyday victory.</p>
+      </div>
+
+      <div class="series-grid">
+        <article class="card post">
+          <div class="img" style="background-image:url(images/podcast.jpg)">
+            <span class="badge">PODCAST</span>
+          </div>
+          <div class="bd">
+            <small>Flaming Swords Podcast</small>
+            <h3>Rising as a Giant</h3>
+            <p>Step into the reality of who God has called you to be in this season.</p>
+            <a href="#media">Listen to the message →</a>
+          </div>
+        </article>
+
+        <article class="card post">
+          <div class="img" style="background-image:url(images/devotional.jpg)">
+            <span class="badge">DAILY DEVOTIONAL</span>
+          </div>
+          <div class="bd">
+            <small>Romans 8:37 (KJV)</small>
+            <h3>More Than a Conqueror</h3>
+            <p>You do not fight for victory—you fight from the victory Christ already won.</p>
+            <a href="#media">Read today’s devotional →</a>
+          </div>
+        </article>
+
+        <article class="card post">
+          <div class="img" style="background-image:url(images/blog.jpg)">
+            <span class="badge">BLOG &amp; TEACHING</span>
+          </div>
+          <div class="bd">
+            <small>Holy Ghost Hub</small>
+            <h3>Why We Pray at 5:30 in the Morning</h3>
+            <p>Before the world speaks to you, let the Spirit speak. A morning altar changes your day.</p>
+            <a href="#blog">Read the article →</a>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align:center;margin-top:38px">
+        <a class="btn" href="#media">Open Media &amp; Resources</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: LOVE YOU CAN TOUCH (Outreach split) -->
+  <div class="sec alt">
+    <div class="wrap split">
+      <div class="rv-img">
+        <div class="pimg" data-speed=".1" style="background-image:url(images/outreach.jpg)"></div>
+      </div>
+      <div>
+        <span class="kicker">PRACTICAL LOVE</span>
+        <h2>Love you can touch</h2>
+        <p class="lead">We give out foodstuffs, scholarships and trainings to the less privileged, because the love of Christ meets both the physical and the spiritual need.</p>
+        <div class="rv" style="margin-top:28px">
+          <a class="btn" href="#mandates">Explore our mandates</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE BANNER -->
+  <div class="quote">
+    <div class="pimg" data-speed=".12" style="background-image:url(images/prayer.jpg)"></div>
+    <div class="wrap">
+      <p>“And out of them shall proceed thanksgiving and the voice of them that make merry... and I will multiply them, and they shall not be few.”</p>
+      <span>Jeremiah 30:19 (KJV) · Next Edition: February 2027 — Come and Worship the God of Multiplication</span>
+    </div>
+  </div>
 </section>
 
 <!-- MANDATES -->
