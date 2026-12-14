@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flaming Swords Ministry</title>
+<meta name="claude:search" content="Website for Flaming Swords Ministry, a non-denominational outreach movement. Pages for the Mega Worship Summit, six ministry mandates, podcasts, devotionals and hymnals with an audio player, a live stream portal, and a blog. Deep royal blue, gold and white design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--royal:#0F2E7A;--navy:#08164A;--gold:#C8A24A;--gold2:#E6C976;--bg:#fff;--bg2:#F3F5FB;--ink:#0E1633;--mut:#4B5572;--line:#DDE2F0;--card:#fff;--link:#0F2E7A;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07102E;--bg2:#0B1840;--ink:#F3F5FB;--mut:#A9B3D1;--line:#1E2D63;--card:#0E1C4A;--link:#E6C976;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07102E;--bg2:#0B1840;--ink:#F3F5FB;--mut:#A9B3D1;--line:#1E2D63;--card:#0E1C4A;--link:#E6C976;color-scheme:dark}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.4rem)}h3{font-size:1.6rem}
+p{margin:0}a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sec{padding:112px 0}.alt{background:var(--bg2)}
+.lead{color:var(--mut);max-width:60ch;margin-top:18px;font-size:1.08rem}
+.head{margin-bottom:56px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#08164A;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.sm{padding:10px 20px;font-size:.95rem}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:var(--navy);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(230,201,118,.25)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.logo svg{width:34px;height:34px}
+.logo b{font-family:var(--serif);font-size:1.45rem;letter-spacing:.01em;line-height:1}
+.logo small{display:block;font:500 .68rem var(--sans);color:var(--gold2);letter-spacing:.06em;margin-top:3px}
+.links{display:flex;gap:6px;align-items:center}
+.links a{color:#E8ECFA;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:500;font-size:.97rem}
+.links a:hover{color:var(--gold2)}
+.links a.on{color:var(--navy);background:var(--gold2)}
+.tog{display:none;background:none;border:0;color:#fff;padding:8px}
+.tog svg{width:28px;height:28px}
+@media(max-width:860px){.tog{display:block}
+.links{position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:12px 24px 24px;display:none;border-bottom:1px solid rgba(230,201,118,.25)}
+.links.open{display:flex}.links a{padding:14px}}
+/* hero */
+.view{display:none}.view.on{display:block}
+.hero{position:relative;background:radial-gradient(ellipse at 78% 38%,#1B46A8 0,var(--royal) 38%,var(--navy) 80%);color:#fff;overflow:hidden;padding:104px 0 190px}
+.rays{position:absolute;inset:0;opacity:.5;background:repeating-conic-gradient(from 0deg at 78% 40%,rgba(230,201,118,.13) 0 2deg,transparent 2deg 11deg);-webkit-mask:radial-gradient(circle at 78% 40%,#000,transparent 70%);mask:radial-gradient(circle at 78% 40%,#000,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.4rem);letter-spacing:-.01em}
+.hero p.sub{font-size:1.18rem;color:#D5DDF5;max-width:52ch;margin:26px 0 38px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.sword{width:100%;max-width:300px;margin:0 auto;display:block;filter:drop-shadow(0 0 40px rgba(230,201,118,.45))}
+.flame{transform-origin:150px 150px;animation:fl 2.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,.94);opacity:.9}to{transform:scale(1.05,1.04);opacity:1}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:860px){.hero{padding:64px 0 160px}.hero .wrap{grid-template-columns:1fr}.sword{max-width:180px;order:-1;margin:0 0 8px}}
+/* event banner */
+.event{position:relative;margin-top:-120px;z-index:2}
+.ev{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;box-shadow:0 30px 60px -30px rgba(8,22,74,.45)}
+.ev h3{font-size:2.1rem;margin:4px 0 8px}
+.tag{display:inline-block;font-weight:600;font-size:.85rem;color:var(--navy);background:var(--gold2);padding:4px 12px;border-radius:999px}
+.cd{display:flex;gap:10px}
+.cd div{min-width:78px;text-align:center;background:var(--navy);color:#fff;border-radius:14px;padding:14px 8px}
+.cd b{display:block;font:700 2rem/1 var(--serif);color:var(--gold2)}.cd span{font-size:.8rem;color:#C7D0EE}
+.tbd{font-family:var(--serif);font-size:1.5rem;color:var(--mut);max-width:20ch}
+@media(max-width:860px){.ev{grid-template-columns:1fr;padding:26px}.cd div{flex:1;min-width:0}}
+/* rhythm */
+.rhy{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.rhy div{border-left:3px solid var(--gold);padding:4px 0 4px 20px}
+.rhy b{font:700 1.7rem var(--serif);display:block}
+.rhy span{color:var(--mut)}
+@media(max-width:860px){.rhy{grid-template-columns:1fr}}
+.quote{background:var(--navy);color:#fff;text-align:center;padding:96px 0}
+.quote p{font:600 clamp(1.7rem,3.6vw,2.6rem)/1.3 var(--serif);max-width:26ch;margin:0 auto 18px}
+.quote span{color:var(--gold2)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.sec{padding:80px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px;display:flex;flex-direction:column;gap:14px}
+.card .ab{font:700 .95rem var(--sans);color:var(--navy);background:var(--gold2);align-self:flex-start;padding:5px 14px;border-radius:999px}
+.card p{color:var(--mut)}
+.card .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:600;font-size:.95rem}
+.card.feat{background:var(--navy);border-color:var(--navy);color:#fff}.card.feat p{color:#C7D0EE}.card.feat .meta{border-color:rgba(255,255,255,.2)}
+/* tabs & media */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:14px 22px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--gold)}
+.player{background:linear-gradient(135deg,var(--navy),var(--royal));color:#fff;border-radius:20px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-bottom:28px}
+.pp{width:62px;height:62px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);display:grid;place-items:center}
+.pp svg{width:26px;height:26px}
+.player h3{font-size:1.5rem}.player small{color:#C7D0EE}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:14px;overflow:hidden;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:var(--gold2)}
+.tm{display:flex;justify-content:space-between;font-size:.82rem;color:#C7D0EE;margin-top:6px}
+.list{display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.row.cur{border-color:var(--gold)}
+.row .t{flex:1;min-width:0}.row b{display:block}.row small{color:var(--mut)}
+.ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px}
+.txt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px;font-family:var(--serif);font-size:1.3rem;line-height:1.7;max-width:72ch}
+.txt h3{margin-bottom:6px}.txt cite{display:block;color:var(--mut);font:500 .95rem var(--sans);margin-bottom:18px;font-style:normal}
+.dl{margin-top:72px}.dl h3{font-size:2rem;margin-bottom:6px}.dl>p{color:var(--mut);margin-bottom:24px}
+/* live */
+.live{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+@media(max-width:960px){.live{grid-template-columns:1fr}}
+.frame{aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--royal));border-radius:20px;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;border:2px dashed rgba(230,201,118,.6)}
+.frame b{font:700 1.8rem var(--serif);display:block;margin-bottom:6px}.frame span{color:#C7D0EE;font-size:.95rem}
+.side{display:grid;gap:28px;align-content:start}
+.mx{border:2px dashed var(--gold);border-radius:20px;padding:26px;background:var(--card);min-height:150px}
+.mx p,.card p{margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#D93A3A;margin-right:8px}
+/* blog */
+.post{padding:0;overflow:hidden}
+.post .img{height:170px;background:linear-gradient(135deg,var(--navy),var(--royal));position:relative;display:grid;place-items:center}
+.post .img svg{width:60px;height:60px;opacity:.9}
+.post .bd{padding:26px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.post small{color:var(--mut)}.post h3{font-size:1.55rem}
+.post a{color:var(--link);font-weight:600;text-decoration:none;margin-top:auto}
+.post a:hover{text-decoration:underline}
+/* footer */
+footer{background:var(--navy);color:#C7D0EE;padding:64px 0 48px;text-align:center}
+footer b{display:block;font:700 1.8rem var(--serif);color:#fff;margin-bottom:8px}
+footer p{max-width:50ch;margin:0 auto 24px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--navy);color:#fff;border:1px solid var(--gold);padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== images, parallax, motion ===== */
+.pimg{position:absolute;inset:-25% 0;background-size:cover;background-position:center;will-change:transform;mix-blend-mode:luminosity;opacity:.4;pointer-events:none}
+.pb{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--royal));color:#fff;padding:120px 0 96px}
+.pb .wrap{position:relative}.pb .lead{color:#D5DDF5}.pb+.sec{padding-top:80px}
+.quote{position:relative;overflow:hidden}.quote .wrap{position:relative}.quote .pimg{opacity:.3}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.em{position:absolute;bottom:-12px;left:var(--x);border-radius:50%;background:var(--gold2);opacity:0;animation:rise var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-560px) scale(.2);opacity:0}}
+.sword{animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.rv-img{position:relative;aspect-ratio:4/5;max-height:620px;width:100%;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--royal),var(--navy));border-bottom:6px solid var(--gold)}
+.rv-img .pimg{inset:-15% 0;opacity:.9;mix-blend-mode:normal}
+html.js .rv-img{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
+html.js .rv-img.in{clip-path:inset(0 0 0 0)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+.rib{background:var(--gold);color:var(--navy);overflow:hidden;white-space:nowrap;padding:18px 0;font:700 1.6rem/1 var(--serif)}
+.trk{display:inline-flex;animation:mq 32s linear infinite}
+.trk div{display:inline-flex;align-items:center;gap:36px;padding-right:36px}
+.rib svg{width:20px;height:20px;color:var(--navy)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+html.js .w>span{display:inline-block;transform:translateY(108%);transition:transform .95s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms)}
+html.js .in .w>span{transform:none}
+h2::after{content:"";display:block;height:3px;width:0;margin-top:20px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s .6s cubic-bezier(.2,.8,.2,1)}
+h2.in::after{width:84px}
+html.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),border-color .3s,box-shadow .35s}
+html.js .rv.in{opacity:1;transform:none}
+html.js .card.rv.in:hover{transform:translateY(-8px);transition-delay:0s;border-color:var(--gold);box-shadow:0 24px 50px -24px rgba(200,162,74,.7)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:130%}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:100}
+.cur{position:fixed;inset:0;background:var(--navy);z-index:95;transform:translateY(100%);pointer-events:none;display:grid;place-items:center}
+.cur.go{animation:wipe .85s cubic-bezier(.77,0,.18,1)}
+@keyframes wipe{0%{transform:translateY(100%)}42%,58%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+#panel.fresh .row,#panel.fresh .txt{animation:up .55s both}
+#panel.fresh .row:nth-child(2){animation-delay:.08s}#panel.fresh .row:nth-child(3){animation-delay:.16s}#panel.fresh .row:nth-child(4){animation-delay:.24s}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:8px;vertical-align:middle}
+.eq i{width:3px;height:3px;background:var(--gold2)}
+.pl .eq i{animation:eq .8s ease-in-out infinite alternate}.pl .eq i:nth-child(2){animation-delay:.2s}.pl .eq i:nth-child(3){animation-delay:.4s}.pl .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{to{height:14px}}
+.dot{animation:pu 1.6s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(217,58,58,.6)}100%{box-shadow:0 0 0 10px rgba(217,58,58,0)}}
+@media(prefers-reduced-motion:reduce){html.js .rv,html.js .w>span,html.js .rv-img{opacity:1;transform:none;clip-path:none;transition:none}.em,.trk,.sword,.dot,.cur{animation:none}.cur{display:none}h2::after{width:84px;transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 40 40"><path d="M20 2l3 22h-6z" fill="#E6C976"/><path d="M13 24h14v3H13zM18.5 27h3v9h-3z" fill="#E6C976"/><path d="M20 38c-4 0-7-2-7-5" stroke="#E6C976" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+<symbol id="dn" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="flame" viewBox="0 0 40 40"><path d="M20 3c2 8 11 11 11 21a11 11 0 01-22 0c0-5 3-7 4-11 2 2 3 4 4 5 1-5 1-9 3-15z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<nav><div class="wrap">
+<a class="logo" href="#home" aria-label="Flaming Swords Ministry home"><svg><use href="#mark"/></svg><span><b>Flaming Swords</b><small>MINISTRY</small></span></a>
+<button class="tog" id="tog" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="links" id="links">
+<a href="#home" data-v="home">Home</a><a href="#mandates" data-v="mandates">Our Mandates</a><a href="#media" data-v="media">Media &amp; Resources</a><a href="#live" data-v="live">Live Stream</a><a href="#blog" data-v="blog">Blog</a>
+</div></div></nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="hero"><div class="pimg" data-speed=".2" style="background-image:url(images/hero.jpg)"></div><div class="rays"></div><div class="embers" id="em" aria-hidden="true"></div><div class="wrap">
+<div><h1>The undiluted Word. The fire of the Spirit. The love of Christ.</h1>
+<p class="sub">Beloved of God, you are welcome here. Flaming Swords Ministry is a non-denominational outreach movement taking the Gospel across the globe, drawing men closer to God through Household Prayer, and showing Christ’s love to the needy.</p>
+<div class="ctas"><a class="btn wa" href="#" data-wa>Join our WhatsApp Community</a><a class="btn ghost" href="#live">Watch live</a></div></div>
+<svg class="sword" viewBox="0 0 300 420" aria-hidden="true"><g class="flame"><path d="M150 12c10 40 62 58 62 112a62 62 0 01-124 0c0-30 18-42 24-64 12 12 18 24 24 30 6-28 8-52 14-78z" fill="#E6C976" opacity=".95"/><path d="M150 60c6 24 34 34 34 66a34 34 0 01-68 0c0-18 10-26 14-38 8 8 12 14 16 18 4-16 2-30 4-46z" fill="#fff" opacity=".9"/></g><path d="M150 150l16 170h-32z" fill="#F3F5FB"/><path d="M150 150v170" stroke="#C8A24A" stroke-width="2"/><path d="M92 320h116v16H92z" fill="#C8A24A"/><path d="M142 336h16v54h-16z" fill="#E6C976"/><circle cx="150" cy="398" r="11" fill="#C8A24A"/></svg>
+</div></div>
+<div class="wrap event"><div class="ev">
+<div><span class="tag">Upcoming event</span><h3>Mega Worship Summit</h3><p class="lead" style="margin:0">A worship, praise and prayer atmosphere, held every three months. Come ready to meet God.</p></div>
+<div id="cd"></div></div></div>
+<div class="wrap"><div class="rhy" style="margin-bottom:112px">
+<div><b>5:30 AM daily</b><span>Holy Ghost Hub. Thirty minutes to wait and pray in the Holy Spirit before you step out.</span></div>
+<div><b>Wed &amp; Thu, 9:00 PM</b><span>Household Prayer Chamber on WhatsApp and Mixlr Live, in Nigerian time.</span></div>
+<div><b>Saturdays, 9–11 AM</b><span>School of the Holy Spirit Bible Institute for children, teenagers and youths.</span></div>
+</div></div>
+<div class="rib" id="rib" aria-hidden="true"></div>
+<div class="sec alt"><div class="wrap split"><div class="rv-img"><div class="pimg" data-speed=".1" style="background-image:url(images/outreach.jpg)"></div></div>
+<div><h2>Love you can touch</h2><p class="lead">We give out foodstuffs, scholarships and trainings to the less privileged, because the love of Christ meets both the physical and the spiritual need.</p><div class="rv" style="margin-top:28px"><a class="btn" href="#mandates">Explore our mandates</a></div></div></div></div>
+<div class="quote"><div class="pimg" data-speed=".12" style="background-image:url(images/prayer.jpg)"></div><div class="wrap"><p>“Nay, in all these things we are more than conquerors through him that loved us.”</p><span>Romans 8:37 (KJV) · Our October theme: I am more than a conqueror</span></div></div>
+</section>
+
+<!-- MANDATES -->
+<section class="view" id="v-mandates"><div class="pb"><div class="pimg" data-speed=".12" style="background-image:url(images/mandates.jpg)"></div><div class="wrap"><h2>Our Mandates</h2><p class="lead">Six assignments from the Lord that shape everything we do, from the classroom to the prayer room to the street.</p></div></div><div class="sec"><div class="wrap">
+<div class="grid" id="mg"></div></div></div></section>
+
+<!-- MEDIA -->
+<section class="view" id="v-media"><div class="pb"><div class="pimg" data-speed=".12" style="background-image:url(images/media.jpg)"></div><div class="wrap"><h2>Media &amp; Resources</h2><p class="lead">Listen, read and download. Feed the spirit daily.</p></div></div><div class="sec"><div class="wrap">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="player" class="player" hidden></div>
+<div id="panel"></div>
+<div class="dl"><h3>Download Center</h3><p>Save messages and hymns for offline listening.</p><div class="list" id="dl"></div></div>
+</div></div></section>
+
+<!-- LIVE -->
+<section class="view" id="v-live"><div class="pb"><div class="pimg" data-speed=".12" style="background-image:url(images/live.jpg)"></div><div class="wrap"><h2>Live Stream Portal</h2><p class="lead">Join every Household Prayer Chamber session, Wednesday and Thursday at 9:00 PM Nigerian time, and every Mega Worship Summit.</p></div></div><div class="sec"><div class="wrap">
+<div class="live"><div>
+<div class="frame" id="yt"><div><b><span class="dot"></span>YouTube Live</b><span>Paste your YouTube embed link in the config at the top of the script and the stream appears here.</span></div></div></div>
+<div class="side">
+<div class="mx"><h3>Mixlr Live</h3><p>Audio-only prayer sessions. Embed the Mixlr player here.</p><div id="mx"></div></div>
+<div class="card feat"><h3>Telegram</h3><p>Get service alerts, recordings and daily devotionals in our Telegram channel.</p><a class="btn sm" href="#" data-tg style="align-self:flex-start">Open Telegram</a></div>
+<div class="card"><h3>Prefer WhatsApp?</h3><p>The Household Prayer Chamber runs live in our WhatsApp community.</p><a class="btn sm" href="#" data-wa style="align-self:flex-start">Join on WhatsApp</a></div>
+</div></div></div></div></section>
+
+<!-- BLOG -->
+<section class="view" id="v-blog"><div class="pb"><div class="pimg" data-speed=".12" style="background-image:url(images/blog.jpg)"></div><div class="wrap"><h2>Blog</h2><p class="lead">Spirit-filled teaching for prayer, purpose and everyday victory.</p></div></div><div class="sec"><div class="wrap">
+<div class="grid" id="bg"></div></div></div></section>
+</main>
+
+<footer><div class="wrap"><b>Flaming Swords Ministry</b><p>Called June 18th, 2023. Reaching many across the globe with the undiluted Word and Gospel.</p><a class="btn" href="#" data-wa>Join our WhatsApp Community</a><p style="margin:28px auto 0;font-size:.9rem">God bless you. 🔥</p></div></footer>
+<div id="prog"></div><div class="cur" id="cur"><svg viewBox="0 0 40 40" style="width:64px;height:64px;color:#E6C976"><use href="#flame"/></svg></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== CONFIG: edit these ===== */
+var CFG={
+ whatsapp:"",            // WhatsApp community invite link
+ telegram:"",            // Telegram channel link
+ mwsDate:null,           // Next Mega Worship Summit, e.g. "2027-01-30T09:00:00+01:00"
+ youtube:"",             // e.g. "https://www.youtube.com/embed/VIDEO_ID"
+ mixlr:""                // Mixlr embed URL
+};
+var MAND=[
+["SOSBI","School of the Holy Spirit Bible Institute","Trains children, teenagers and youths in the Good News, with a divine focus on biblical terms as instructed by the Holy Spirit.","Four Saturdays every 3 months · 9–11 AM"],
+["HGH","Holy Ghost Hub","A daily morning gathering to wait and pray in the Holy Spirit, to set up your day and command it before you step out.","Daily · 5:30 AM · 30 minutes"],
+["HPC","Household Prayer Chamber","Our weekly online prayer hub, where households gather to pray together on WhatsApp and Mixlr Live.","Wed &amp; Thu · 9:00 PM"],
+["MWS","Mega Worship Summit","A worship, praise and prayer atmosphere where the people of God gather to meet Him.","Every 3 months",1],
+["Reaching the Needy","Reaching Out to the Needy","Showing God’s love to the less privileged through foodstuffs, scholarships and training, meeting both physical and spiritual needs.","Practical love in action"],
+["Revamping Dead Assemblies","Revamping Dead Assemblies","Bringing fresh fire, prayer and purpose back to assemblies that have lost their life.","Restoring the local church"]];
+var POD=[["Rising as a Giant","Flaming Swords Podcast",2412],["The Power of Household Prayer","Flaming Swords Podcast",1840],["Fighting From Victory","Flaming Swords Podcast",2105]];
+var DEV=[["Day 1 · More Than a Conqueror","Romans 8:37",300],["Day 2 · Mind Renewed, Calling Secure","Daily devotional",280],["Day 3 · Command Your Day","Daily devotional",310]];
+var HYM=[["Hymn title one","Hymnal",210],["Hymn title two","Hymnal",195],["Hymn title three","Hymnal",230]];
+var POSTS=[["Why We Pray at 5:30 in the Morning","Holy Ghost Hub","Before the world speaks to you, let the Spirit speak. A morning altar changes how you walk through the day."],
+["Fighting From Victory, Not For Victory","Teaching","The battle was won at the cross. See why a believer stands on triumph instead of begging for it."],
+["The Household as a Prayer Chamber","Household Prayer","Every home can become a place where heaven meets earth. Learn how to start tonight."],
+["Love You Can Touch","Reaching the Needy","Faith without works is dead. Stories from our food, scholarship and training outreaches."],
+["Raising the Next Generation","SOSBI","Children and youths are not the church of tomorrow. They are carrying fire today."],
+["When Delay and Distraction Come","Prayer","Bind the spirit of delay and keep your eyes on the assignment God gave you."]];
+/* ===== helpers ===== */
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2600)}
+function mmss(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function ico(n){return'<svg><use href="#'+n+'"/></svg>'}
+/* links */
+$$("[data-wa]").forEach(function(a){a.addEventListener("click",function(e){if(CFG.whatsapp){a.href=CFG.whatsapp;a.target="_blank";a.rel="noopener"}else{e.preventDefault();toast("Add your WhatsApp invite link in the config.")}})});
+$$("[data-tg]").forEach(function(a){a.addEventListener("click",function(e){if(CFG.telegram){a.href=CFG.telegram;a.target="_blank";a.rel="noopener"}else{e.preventDefault();toast("Add your Telegram link in the config.")}})});
+/* embeds */
+function embed(el,src,title){var f=document.createElement("iframe");f.src=src;f.title=title;f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.style.cssText="width:100%;height:100%;border:0;border-radius:20px";el.innerHTML="";el.style.border="0";el.style.padding="0";el.appendChild(f)}
+if(CFG.youtube)embed($("#yt"),CFG.youtube,"YouTube Live stream");
+if(CFG.mixlr){var m=$("#mx");m.style.height="140px";embed(m,CFG.mixlr,"Mixlr player")}
+/* mandates */
+$("#mg").innerHTML=MAND.map(function(m){return'<article class="card'+(m[4]?" feat":"")+'"><span class="ab">'+m[0]+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><div class="meta">'+m[3]+'</div></article>'}).join("");
+/* blog */
+$("#bg").innerHTML=POSTS.map(function(p){return'<article class="card post"><div class="img"><svg style="color:#E6C976"><use href="#flame"/></svg></div><div class="bd"><small>'+p[1]+'</small><h3>'+p[0]+'</h3><p>'+p[2]+'</p><a href="#blog" data-soon>Read article</a></div></article>'}).join("");
+$$("[data-soon]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();toast("Article pages will open here once published.")})});
+/* countdown */
+function cd(){var el=$("#cd");if(!CFG.mwsDate){el.innerHTML='<div class="tbd">Next date announced in our WhatsApp community.</div>';return}
+var d=new Date(CFG.mwsDate)-new Date();if(d<0){el.innerHTML='<div class="tbd">The summit is here. Join us live.</div>';return}
+var s=d/1000,v=[[Math.floor(s/86400),"Days"],[Math.floor(s%86400/3600),"Hours"],[Math.floor(s%3600/60),"Min"],[Math.floor(s%60),"Sec"]];
+el.innerHTML='<div class="cd">'+v.map(function(x){return"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"}
+cd();setInterval(cd,1000);
+/* media */
+var TABS=[["pod","Podcasts"],["dev","Daily Devotionals"],["hym","Daily Hymnals"]],cur=null,tab="pod",tm=null,aud=null,pos=0,playing=false;
+function data(k){return{pod:POD,dev:DEV,hym:HYM}[k]}
+function drawTabs(){$("#tabs").innerHTML=TABS.map(function(t){return'<button role="tab" data-k="'+t[0]+'" aria-selected="'+(t[0]==tab)+'">'+t[1]+"</button>"}).join("");
+$$("#tabs button").forEach(function(b){b.onclick=function(){tab=b.dataset.k;drawTabs();drawPanel(1)}})}
+function drawPanel(a){$("#panel").className=a?"fresh":"";var h="";
+if(tab=="dev")h+='<div class="txt" style="margin-bottom:28px"><h3>Today’s devotional</h3><cite>Romans 8:37 (KJV)</cite><p>“Nay, in all these things we are more than conquerors through him that loved us.”</p><p style="margin-top:16px;font-size:1.1rem;font-family:var(--sans);color:var(--mut)">Write today’s reflection here. Keep it short enough to read in under a minute, and close with a prayer.</p></div>';
+if(tab=="hym")h+='<div class="txt" style="margin-bottom:28px"><h3>Hymn title</h3><cite>Add the author and source</cite><p>Paste the hymn text here, one verse per paragraph. Use hymns you have the right to publish.</p></div>';
+h+='<div class="list">'+data(tab).map(function(t,i){var on=cur&&cur.k==tab&&cur.i==i;return'<div class="row'+(on?" cur":"")+'"><button class="ic" data-i="'+i+'" aria-label="Play '+t[0]+'">'+ico(on&&playing?"pause":"play")+'</button><div class="t"><b>'+t[0]+"</b><small>"+t[1]+" · "+mmss(t[2])+"</small></div></div>"}).join("")+"</div>";
+$("#panel").innerHTML=h;$$("#panel .ic").forEach(function(b){b.onclick=function(){select(tab,+b.dataset.i)}})}
+function select(k,i){if(cur&&cur.k==k&&cur.i==i){toggle();return}stop();cur={k:k,i:i,t:data(k)[i]};pos=0;drawPlayer();toggle()}
+function stop(){clearInterval(tm);playing=false;if(aud){aud.pause();aud=null}}
+function toggle(){if(!cur)return;playing=!playing;clearInterval(tm);
+if(playing){tm=setInterval(function(){pos+=1;if(pos>=cur.t[2]){pos=0;playing=false;clearInterval(tm)}upd()},1000)}
+upd();drawPanel()}
+function drawPlayer(){var p=$("#player");p.hidden=false;p.innerHTML='<button class="pp" id="pp" aria-label="Play or pause"></button><div><small>Now playing <span class="eq"><i></i><i></i><i></i><i></i></span></small><h3>'+cur.t[0]+'</h3><div class="bar" id="bar"><i id="fill"></i></div><div class="tm"><span id="t1">0:00</span><span>'+mmss(cur.t[2])+"</span></div></div>";
+$("#pp").onclick=toggle;$("#bar").onclick=function(e){var r=this.getBoundingClientRect();pos=(e.clientX-r.left)/r.width*cur.t[2];upd()};upd()}
+function upd(){if(!cur)return;$("#player").classList.toggle("pl",playing);var pp=$("#pp");if(pp)pp.innerHTML=ico(playing?"pause":"play");$("#fill").style.width=(pos/cur.t[2]*100)+"%";$("#t1").textContent=mmss(pos)}
+$("#dl").innerHTML=POD.concat(DEV,HYM).map(function(t){return'<div class="row"><div class="t"><b>'+t[0]+"</b><small>MP3 · "+t[1]+'</small></div><button class="ic" data-dl aria-label="Download '+t[0]+'">'+ico("dn")+"</button></div>"}).join("");
+$$("[data-dl]").forEach(function(b){b.onclick=function(){toast("Link this button to your MP3 file to enable the download.")}});
+drawTabs();drawPanel();
+/* ===== animation ===== */
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function split(el){var t=el.textContent.trim();el.setAttribute("aria-label",t);el.innerHTML=t.split(/\s+/).map(function(w,i){return'<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+w+"</span></span> "}).join("")}
+$$("h1,h2,.quote p").forEach(split);
+$$(".card,#dl .row,.rhy>div,.ev,.mx,.frame,.tabs,.dl h3,.dl>p,.lead,.ctas,.sub,.side>*,.tag").forEach(function(e,i){e.classList.add("rv");e.style.setProperty("--d",((i%3)*.12)+"s")});
+$(".sub").style.setProperty("--d",".55s");$(".ctas").style.setProperty("--d",".75s");
+var rn=["SOSBI","HGH","HPC","MWS","Reaching the Needy","Revamping Dead Assemblies"],u="<div>"+rn.map(function(n){return"<span>"+n+'</span><svg><use href="#flame"/></svg>'}).join("")+"</div>";
+$("#rib").innerHTML='<div class="trk">'+u+u+"</div>";
+var em=$("#em");for(var k=0;k<18;k++){var b=document.createElement("i");b.className="em";b.style.cssText="--x:"+Math.random()*100+"%;--dx:"+(Math.random()*120-60)+"px;--t:"+(5+Math.random()*6)+"s;--dl:"+(-Math.random()*8)+"s;width:"+(3+Math.random()*5)+"px;height:"+(3+Math.random()*5)+"px";em.appendChild(b)}
+var PX=$$("[data-speed]"),tk=false;
+function par(){if(RM)return;var vh=innerHeight;PX.forEach(function(e){var r=e.parentElement.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>vh)return;e.style.transform="translate3d(0,"+((r.top+r.height/2-vh/2)*-e.dataset.speed)+"px,0)"})}
+function sc(){var m=document.documentElement.scrollHeight-innerHeight;$("#prog").style.width=(m>0?scrollY/m*100:0)+"%";if(!tk){tk=true;requestAnimationFrame(function(){par();tk=false})}}
+addEventListener("scroll",sc,{passive:true});addEventListener("resize",sc);
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+function replay(v){$$("#v-"+v+" .rv,#v-"+v+" h1,#v-"+v+" h2,#v-"+v+" .quote p,#v-"+v+" .rv-img").forEach(function(e){e.classList.remove("in");io.unobserve(e);io.observe(e)});sc()}
+/* router */
+var first=true;
+function route(){var v=(location.hash||"#home").slice(1);if(!$("#v-"+v))v="home";
+if(first||RM){swap(v);first=false}else{var c=$("#cur");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){swap(v)},420)}}
+function swap(v){
+$$(".view").forEach(function(e){e.classList.toggle("on",e.id=="v-"+v)});
+$$(".links a").forEach(function(a){a.classList.toggle("on",a.dataset.v==v)});
+$("#links").classList.remove("open");$("#tog").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"instant"});replay(v)}
+window.addEventListener("hashchange",route);route();
+$("#tog").onclick=function(){var o=$("#links").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+</script>
+</body>
+</html>
