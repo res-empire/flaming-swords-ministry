@@ -3,7 +3,7 @@ var CFG={
  whatsapp:"https://chat.whatsapp.com/D8htzjaiRKaDjYppVSHAJp?mode=wwt",
  telegram:"https://t.me/flamingswordsministry",
  mwsDate:"2027-02-28T15:00:00+01:00",
- youtube:"https://www.youtube.com/@FlamingSwordsministry",
+ youtube:"https://www.youtube.com/embed/RFPAD8iS9l0?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&loop=1&playlist=RFPAD8iS9l0",
  mixlr:""
 };
 
