@@ -1116,3 +1116,19 @@ html.js .card.rv.in:hover{
   .cur{display:none}
   h2::after{width:84px;transition:none}
 }
+
+/* ===== YOUTUBE SHORT IN OUTREACH CARD ===== */
+.rv-img.video-card {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rv-img.video-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  border-radius: 16px;
+}
