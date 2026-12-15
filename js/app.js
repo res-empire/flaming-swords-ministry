@@ -43,7 +43,7 @@ var MAND = [
     "HGH",
     "Holy Ghost Hub",
     "A daily morning gathering to wait and pray in the Holy Spirit, to set up your day and command it before you step out.",
-    "Daily · 5:30 AM · 30 minutes"
+    "Daily · 5:30 AM · 15 minutes"
   ],
   [
     "HPC",
@@ -164,105 +164,26 @@ function ico(name) {
    ========================================================= */
 $$("[data-wa]").forEach(function (a) {
   a.addEventListener("click", function (e) {
+    var href = a.getAttribute("href");
+
+    // If the button already has its own real link, keep it and open in new tab
+    if (href && href.indexOf("http") === 0) {
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      return;
+    }
+
+    // Otherwise use the default HPC/community WhatsApp link
     if (CFG.whatsapp) {
       a.href = CFG.whatsapp;
-      a.target = "_blank";
-      a.rel = "noopener";
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
     } else {
       e.preventDefault();
       toast("Add your WhatsApp invite link in the config.");
     }
   });
 });
-
-$$("[data-tg]").forEach(function (a) {
-  a.addEventListener("click", function (e) {
-    if (CFG.telegram) {
-      a.href = CFG.telegram;
-      a.target = "_blank";
-      a.rel = "noopener";
-    } else {
-      e.preventDefault();
-      toast("Add your Telegram link in the config.");
-    }
-  });
-});
-
-/* =========================================================
-   5. EMBEDS — YOUTUBE / MIXLR
-   ========================================================= */
-function embed(el, src, title) {
-  if (!el) return;
-  var frame = document.createElement("iframe");
-  frame.src = src;
-  frame.title = title;
-  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  frame.allowFullscreen = true;
-  frame.style.cssText =
-    "width:100%;height:100%;border:0;border-radius:20px;display:block";
-  el.innerHTML = "";
-  el.style.border = "0";
-  el.style.padding = "0";
-  el.appendChild(frame);
-}
-
-if (CFG.youtube && $("#yt")) {
-  embed($("#yt"), CFG.youtube, "Flaming Sword Ministry Live Stream");
-}
-
-if (CFG.mixlr && $("#mx")) {
-  var mxBox = $("#mx");
-  mxBox.style.height = "140px";
-  embed(mxBox, CFG.mixlr, "Mixlr player");
-}
-
-/* =========================================================
-   6. RENDER MANDATES
-   ========================================================= */
-var mgBox = $("#mg");
-if (mgBox) {
-  mgBox.innerHTML = MAND.map(function (m) {
-    return (
-      '<article class="card' +
-      (m[4] ? " feat" : "") +
-      '"><span class="ab">' +
-      m[0] +
-      "</span><h3>" +
-      m[1] +
-      "</h3><p>" +
-      m[2] +
-      '</p><div class="meta">' +
-      m[3] +
-      "</div></article>"
-    );
-  }).join("");
-}
-
-/* =========================================================
-   7. RENDER BLOG
-   ========================================================= */
-var bgBox = $("#bg");
-if (bgBox) {
-  bgBox.innerHTML = POSTS.map(function (p) {
-    return (
-      '<article class="card post"><div class="img"><svg style="color:#E6C976"><use href="#flame"/></svg></div>' +
-      '<div class="bd"><small>' +
-      p[1] +
-      "</small><h3>" +
-      p[0] +
-      "</h3><p>" +
-      p[2] +
-      '</p><a href="#blog" data-soon>Read article</a></div></article>'
-    );
-  }).join("");
-
-  $$("[data-soon]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      toast("Article pages will open here once published.");
-    });
-  });
-}
 
 /* =========================================================
    8. MWS COUNTDOWN
