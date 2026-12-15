@@ -1,8 +1,7 @@
 /* =========================================================
    FLAMING SWORDS MINISTRY — APP SCRIPT
-   Sections:
    1. CONFIG
-   2. CONTENT DATA (MANDATES, PODCASTS, DEVOTIONALS, HYMNS, POSTS)
+   2. CONTENT DATA
    3. HELPERS
    4. LINK BINDINGS (WhatsApp / Telegram)
    5. EMBEDS (YouTube / Mixlr)
@@ -20,7 +19,7 @@
    1. CONFIG — EDIT THESE
    ========================================================= */
 var CFG = {
-  whatsapp: "https://chat.whatsapp.com/D8htzjaiRKaDjYppVSHAJp?mode=wwt",
+  whatsapp: "https://chat.whatsapp.com/D8htzjaiRKaDjYppVSHAJp?mode=wwt", // HPC community
   telegram: "https://t.me/flamingswordsministry",
   mwsDate: "2027-02-28T15:00:00+01:00", // Next Mega Worship Summit
   youtube: "https://www.youtube.com/embed/RFPAD8iS9l0?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&loop=1&playlist=RFPAD8iS9l0",
@@ -166,14 +165,13 @@ $$("[data-wa]").forEach(function (a) {
   a.addEventListener("click", function (e) {
     var href = a.getAttribute("href");
 
-    // If the button already has its own real link, keep it and open in new tab
+    // Keep dedicated external WhatsApp links (e.g., MWS group) intact
     if (href && href.indexOf("http") === 0) {
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener");
       return;
     }
 
-    // Otherwise use the default HPC/community WhatsApp link
     if (CFG.whatsapp) {
       a.href = CFG.whatsapp;
       a.setAttribute("target", "_blank");
@@ -184,6 +182,102 @@ $$("[data-wa]").forEach(function (a) {
     }
   });
 });
+
+$$("[data-tg]").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    var href = a.getAttribute("href");
+    if (href && href.indexOf("http") === 0) {
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      return;
+    }
+
+    if (CFG.telegram) {
+      a.href = CFG.telegram;
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    } else {
+      e.preventDefault();
+      toast("Add your Telegram link in the config.");
+    }
+  });
+});
+
+/* =========================================================
+   5. EMBEDS — YOUTUBE / MIXLR
+   ========================================================= */
+function embed(el, src, title) {
+  if (!el) return;
+  var frame = document.createElement("iframe");
+  frame.src = src;
+  frame.title = title;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.style.cssText =
+    "width:100%;height:100%;border:0;border-radius:20px;display:block";
+  el.innerHTML = "";
+  el.style.border = "0";
+  el.style.padding = "0";
+  el.appendChild(frame);
+}
+
+if (CFG.youtube && $("#yt")) {
+  embed($("#yt"), CFG.youtube, "Flaming Sword Ministry Live Stream");
+}
+
+if (CFG.mixlr && $("#mx")) {
+  var mxBox = $("#mx");
+  mxBox.style.height = "140px";
+  embed(mxBox, CFG.mixlr, "Mixlr player");
+}
+
+/* =========================================================
+   6. RENDER MANDATES
+   ========================================================= */
+var mgBox = $("#mg");
+if (mgBox) {
+  mgBox.innerHTML = MAND.map(function (m) {
+    return (
+      '<article class="card' +
+      (m[4] ? " feat" : "") +
+      '"><span class="ab">' +
+      m[0] +
+      "</span><h3>" +
+      m[1] +
+      "</h3><p>" +
+      m[2] +
+      '</p><div class="meta">' +
+      m[3] +
+      "</div></article>"
+    );
+  }).join("");
+}
+
+/* =========================================================
+   7. RENDER BLOG
+   ========================================================= */
+var bgBox = $("#bg");
+if (bgBox) {
+  bgBox.innerHTML = POSTS.map(function (p) {
+    return (
+      '<article class="card post"><div class="img"><svg style="color:#E6C976"><use href="#flame"/></svg></div>' +
+      '<div class="bd"><small>' +
+      p[1] +
+      "</small><h3>" +
+      p[0] +
+      "</h3><p>" +
+      p[2] +
+      '</p><a href="#blog" data-soon>Read article</a></div></article>'
+    );
+  }).join("");
+
+  $$("[data-soon]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      toast("Article pages will open here once published.");
+    });
+  });
+}
 
 /* =========================================================
    8. MWS COUNTDOWN
@@ -233,11 +327,11 @@ var TABS = [
     ["dev", "Daily Devotionals"],
     ["hym", "Daily Hymnals"]
   ],
-  cur = null,      // current playing item {k, i, t}
-  tab = "pod",     // current active tab
-  tm = null,       // simulated timer id
-  aud = null,      // reserved for future real <audio>
-  pos = 0,         // current position in seconds
+  cur = null,
+  tab = "pod",
+  tm = null,
+  aud = null,
+  pos = 0,
   playing = false;
 
 function getTabData(key) {
@@ -451,7 +545,6 @@ drawPanel();
    ========================================================= */
 var REDUCED_MOTION = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* Split heading text into word spans for stagger reveal */
 function splitWords(el) {
   var text = el.textContent.trim();
   el.setAttribute("aria-label", text);
@@ -471,7 +564,6 @@ function splitWords(el) {
 
 $$("h1, h2, .quote p").forEach(splitWords);
 
-/* Add .rv reveal class to key blocks (including new .svc-item cards) */
 $$(
   ".card, .svc-item, #dl .row, .rhy>div, .ev, .mx, .frame, .tabs, .dl h3, .dl>p, .lead, .ctas, .sub, .side>*, .tag"
 ).forEach(function (e, i) {
@@ -508,7 +600,7 @@ if (ribBox) {
   ribBox.innerHTML = '<div class="trk">' + ribbonContent + ribbonContent + "</div>";
 }
 
-/* Floating embers on hero */
+/* Floating embers */
 var embersBox = $("#em");
 if (embersBox) {
   for (var k = 0; k < 18; k++) {
@@ -532,7 +624,7 @@ if (embersBox) {
   }
 }
 
-/* Parallax backgrounds */
+/* Parallax */
 var PARALLAX_ITEMS = $$("[data-speed]");
 var ticking = false;
 
@@ -606,10 +698,16 @@ function replayView(viewId) {
     observer.unobserve(el);
     observer.observe(el);
   });
+
+  /* Ensure mandates & blog cards always become visible */
+  if (viewId === "mandates" || viewId === "blog") {
+    $$("#v-" + viewId + " .card").forEach(function (el) {
+      el.classList.add("in");
+    });
+  }
   onScroll();
 }
 
-/* Fallback: make sure nothing stays invisible if observer misses */
 setTimeout(function () {
   $$(".rv, .rv-img, h1, h2, .quote p").forEach(function (el) {
     el.classList.add("in");
@@ -665,7 +763,6 @@ function swapView(view) {
 window.addEventListener("hashchange", route);
 route();
 
-/* Mobile menu toggle */
 var togBtn = $("#tog");
 if (togBtn) {
   togBtn.onclick = function () {
