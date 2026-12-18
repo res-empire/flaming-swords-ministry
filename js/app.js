@@ -66,10 +66,10 @@ var CFG = {
 
 /* Mandates: [code, title, description, meta, featured?] */
 var MAND = [
-  [
+   [
     "SOSBI",
     "School of the Holy Spirit Bible Institute",
-    "Trains children, teenagers and youths in the Good News, with a divine focus on biblical terms as instructed by the Holy Spirit.",
+    "Trains children, teenagers, youths, believers, and every thirsty soul or ministry hungry to know God more through His undiluted Word and sound Bible training, with a divine focus on biblical truth as instructed by the Holy Spirit.",
     "Four Saturdays every 3 months · 9–11 AM"
   ],
   [
