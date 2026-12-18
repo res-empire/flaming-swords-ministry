@@ -781,11 +781,11 @@ if (togBtn) {
   if (!el) return;
 
   var TESTIMONIES = [
-    "At Mega Worship Summit 9.0, the God of Multiplication broke long-standing delays and released instant testimonies.",
-    "Through Household Prayer Chamber, generational chains were shattered and families received mercy and open doors.",
-    "In our Outreach to the Needy, God turned little into plenty — providing food, scholarships, and hope to many.",
-    "Through SOSBI, thirsty souls encountered the undiluted Word and their lives were transformed forever.",
-    "In Holy Ghost Hub, men and women learned to command their mornings and walk in divine victory."
+     "At MWS, God changed a positive HIV test to negative in the life of a sister—one of our guest ministers—after she praised God wholeheartedly as though she had no issue.",
+    "At MWS, God healed a lady from a monthly flow that refused to stop for months, after she praised God deeply and danced like David.",
+    "At MWS 8.0, a seven-year-old child was imparted by the Holy Spirit and continued in the heavenly atmosphere of worship at home, leaving his parents amazed.",
+    "At Flaming Swords, many Muslim families have been visited by the Lord and converted to Christ after witnessing His mighty, notable signs and wonders.",
+    "At MWS 9.0, a brother arrived financially empty, yet before the meeting ended, he received an unexpected miracle alert by divine favour."
   ];
 
   var tIndex = 0;
