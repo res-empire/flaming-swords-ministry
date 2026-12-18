@@ -1,5 +1,6 @@
 /* =========================================================
    FLAMING SWORDS MINISTRY — MAIN STYLESHEET
+   Matched to latest index.html (Official Logo + Media + Footer)
    ========================================================= */
 
 :root{
@@ -91,7 +92,7 @@ button{font:inherit;cursor:pointer}
 }
 .head{margin-bottom:56px}
 .head.center{text-align:center}
-.head.center .lead{margin-left:auto;margin-right:26px;margin-right:auto}
+.head.center .lead{margin-left:auto;margin-right:auto}
 
 /* ===== BUTTONS ===== */
 .btn{
@@ -124,7 +125,7 @@ button{font:inherit;cursor:pointer}
 }
 .btn.ghost-dark:hover{border-color:var(--gold);background:var(--bg2)}
 .btn.sm{padding:10px 20px;font-size:.95rem}
-.btn svg{width:18px;height:18px}
+.btn svg{width:18px;height:18px;flex:none}
 .btn::after{
   content:"";
   position:absolute;
@@ -138,7 +139,7 @@ button{font:inherit;cursor:pointer}
 }
 .btn:hover::after{left:130%}
 
-/* ===== NAVIGATION ===== */
+/* ===== NAVIGATION & OFFICIAL LOGO ===== */
 nav{
   position:sticky;
   top:0;
@@ -152,6 +153,7 @@ nav .wrap{
   align-items:center;
   justify-content:space-between;
   height:72px;
+  gap:16px;
 }
 .logo{
   display:flex;
@@ -159,13 +161,42 @@ nav .wrap{
   gap:12px;
   text-decoration:none;
   color:#fff;
+  min-width:0;
+  flex-shrink:0;
 }
-.logo svg{width:34px;height:34px}
+.logo svg{width:34px;height:34px;flex:none}
+
+/* Official Logo Image */
+.logo img,
+.logo-img{
+  width:auto;
+  height:38px;
+  max-height:38px;
+  max-width:120px;
+  object-fit:contain;
+  display:block;
+  flex:0 0 auto;
+  border-radius:4px;
+}
+nav .logo img,
+nav .logo-img{
+  height:36px;
+  max-height:36px;
+  max-width:110px;
+}
+.footer-brand .logo img,
+.footer-brand .logo-img{
+  height:46px;
+  max-height:46px;
+  max-width:140px;
+}
+
 .logo b{
   font-family:var(--serif);
   font-size:1.45rem;
   letter-spacing:.01em;
   line-height:1;
+  white-space:nowrap;
 }
 .logo small{
   display:block;
@@ -174,6 +205,7 @@ nav .wrap{
   letter-spacing:.06em;
   margin-top:3px;
 }
+
 .links{display:flex;gap:6px;align-items:center}
 .links a{
   color:#E8ECFA;
@@ -182,6 +214,7 @@ nav .wrap{
   border-radius:999px;
   font-weight:500;
   font-size:.97rem;
+  white-space:nowrap;
 }
 .links a:hover{color:var(--gold2)}
 .links a.on{color:var(--navy);background:var(--gold2)}
@@ -189,6 +222,10 @@ nav .wrap{
 .tog{display:none;background:none;border:0;color:#fff;padding:8px}
 .tog svg{width:28px;height:28px}
 
+@media(max-width:960px){
+  .logo b{font-size:1.25rem}
+  .links a{padding:8px 11px;font-size:.92rem}
+}
 @media(max-width:860px){
   .tog{display:block}
   .links{
@@ -205,6 +242,12 @@ nav .wrap{
   }
   .links.open{display:flex}
   .links a{padding:14px;text-align:center}
+  nav .logo img,
+  nav .logo-img{
+    height:32px;
+    max-height:32px;
+    max-width:96px;
+  }
 }
 
 /* ===== VIEWS ===== */
@@ -217,7 +260,7 @@ nav .wrap{
   background:radial-gradient(ellipse at 78% 38%,#1B46A8 0,var(--royal) 38%,var(--navy) 80%);
   color:#fff;
   overflow:hidden;
-  padding:104px 0 190px;
+  padding:104px 0 170px;
 }
 .hero .pimg{
   opacity:.38;
@@ -282,13 +325,13 @@ nav .wrap{
   .btn{transition:none}
 }
 @media(max-width:860px){
-  .hero{padding:64px 0 160px}
+  .hero{padding:64px 0 150px}
   .hero .wrap{grid-template-columns:1fr}
   .sword{max-width:180px;order:-1;margin:0 0 8px}
 }
 
 /* ===== OVERLAPPING EVENT CARD ===== */
-.event{position:relative;margin-top:-110px;z-index:5;padding-bottom:16px}
+.event{position:relative;margin-top:-85px;z-index:5;padding-bottom:12px}
 .ev{
   background:var(--card);
   border:1px solid var(--line);
@@ -318,7 +361,7 @@ nav .wrap{
 .ev-body h3{font-size:1.85rem;margin:6px 0 4px}
 .ev-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ev-cd{display:flex;align-items:center}
-.event + .sec{padding-top:96px}
+.event + .sec{padding-top:72px}
 
 .tag{
   display:inline-block;
@@ -352,6 +395,7 @@ nav .wrap{
 }
 
 @media(max-width:860px){
+  .event{margin-top:-60px}
   .ev{grid-template-columns:1fr;padding:24px;text-align:center}
   .ev-media{width:100%;height:160px}
   .ev-actions{justify-content:center}
@@ -470,7 +514,7 @@ nav .wrap{
 .quote .pimg{opacity:.3}
 .quote p{
   font:600 clamp(1.7rem,3.6vw,2.6rem)/1.3 var(--serif);
-  max-width:26ch;
+  max-width:34ch;
   margin:0 auto 18px;
 }
 .quote span{color:var(--gold2)}
@@ -696,6 +740,72 @@ nav .wrap{
 .dl h3{font-size:2rem;margin-bottom:6px}
 .dl>p{color:var(--mut);margin-bottom:24px}
 
+/* ===== BOOK LIBRARY (READY FOR GOOGLE DRIVE BOOKS) ===== */
+.library-sec{
+  margin-top:96px;
+  padding-top:56px;
+  border-top:1px solid var(--line);
+}
+.books-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+@media(max-width:960px){.books-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.books-grid{grid-template-columns:1fr}}
+
+.book-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.book-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 22px 45px -24px rgba(200,162,74,.65);
+}
+.book-cover{
+  height:210px;
+  background-size:cover;
+  background-position:center;
+  background-color:var(--bg2);
+  border-bottom:4px solid var(--gold);
+}
+.book-body{
+  padding:24px 24px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+}
+.book-body small{
+  color:var(--mut);
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  font-size:.78rem;
+}
+.book-body h4{
+  font-family:var(--serif);
+  font-size:1.45rem;
+  line-height:1.15;
+  margin:0;
+  color:var(--ink);
+}
+.book-body p{
+  color:var(--mut);
+  font-size:.95rem;
+  line-height:1.55;
+}
+.book-body .btn{
+  margin-top:auto;
+  align-self:flex-start;
+}
+
 /* ===== LIVE ===== */
 .live{
   display:grid;
@@ -753,7 +863,7 @@ footer,.site-footer{
 }
 .site-footer .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
-/* 1. CTA band: brand royal + subtle diagonal stripes */
+/* 1. CTA band: royal + diagonal stripes */
 .footer-cta{
   background:
     repeating-linear-gradient(
@@ -782,7 +892,7 @@ footer,.site-footer{
   gap:12px;
 }
 
-/* 2. Main footer: brand navy with subtle vertical gold/blue contrast */
+/* 2. Main footer: deep navy */
 .footer-main{
   background:linear-gradient(180deg,#08164A 0%,#0A1C59 100%);
   border-bottom:1px solid rgba(230,201,118,.16);
@@ -794,7 +904,10 @@ footer,.site-footer{
   padding:64px 24px 54px;
   align-items:start;
 }
-.footer-brand .logo{margin-bottom:14px}
+.footer-brand .logo{
+  margin-bottom:14px;
+  justify-content:flex-start;
+}
 .footer-brand p{
   color:#C7D0EE;
   margin:0 0 20px;
@@ -837,7 +950,7 @@ footer,.site-footer{
 .footer-col a:hover{color:var(--gold2)}
 .footer-loc{margin-top:8px;font-size:.86rem;color:#9AA7CC}
 
-/* 3. Bottom bar: darker stripe contrast */
+/* 3. Bottom bar: darker striped contrast */
 .footer-bottom{
   background:
     repeating-linear-gradient(
@@ -947,6 +1060,21 @@ html.js .rv-img.in{clip-path:inset(0 0 0 0)}
   .split{grid-template-columns:1fr;gap:40px}
 }
 
+/* YouTube Short video card */
+.rv-img.video-card{
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.rv-img.video-card iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  border-radius:16px;
+}
+
 .rib{
   background:var(--gold);
   color:var(--navy);
@@ -1004,9 +1132,11 @@ html.js .card.rv.in:hover{
   box-shadow:0 24px 50px -24px rgba(200,162,74,.7);
 }
 
-/* Safety: never leave cards invisible if observer misses */
+/* Safety: never leave mandates/blog cards invisible */
 #v-mandates .card,
-#v-blog .card{
+#v-blog .card,
+#mg .card,
+#bg .card{
   opacity:1;
   transform:none;
 }
@@ -1021,6 +1151,7 @@ html.js .card.rv.in:hover{
   z-index:100;
 }
 
+/* ===== PAGE WIPE CURTAIN WITH OFFICIAL LOGO ===== */
 .cur{
   position:fixed;
   inset:0;
@@ -1036,6 +1167,18 @@ html.js .card.rv.in:hover{
   0%{transform:translateY(100%)}
   42%,58%{transform:translateY(0)}
   100%{transform:translateY(-100%)}
+}
+
+.cur-logo,
+.cur img{
+  width:auto;
+  height:96px;
+  max-height:96px;
+  max-width:140px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 0 24px rgba(230,201,118,.55));
+  animation:bob 2.6s ease-in-out infinite;
 }
 
 @keyframes up{
@@ -1098,11 +1241,22 @@ html.js .card.rv.in:hover{
   .footer-brand .logo{justify-content:center}
   .social-row{justify-content:center}
   .footer-col h4{margin-left:auto;margin-right:auto}
+  .footer-brand .logo img,
+  .footer-brand .logo-img{
+    height:42px;
+    max-height:42px;
+  }
+  .cur-logo,
+  .cur img{
+    height:80px;
+    max-height:80px;
+  }
 }
 @media (max-width: 560px){
   .footer-grid{grid-template-columns:1fr;padding:48px 24px 36px}
   .svc-grid{grid-template-columns:1fr}
   .footer-bottom .wrap{flex-direction:column;text-align:center}
+  .logo b{font-size:1.15rem}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1112,56 +1266,7 @@ html.js .card.rv.in:hover{
     clip-path:none;
     transition:none;
   }
-  .em,.trk,.sword,.dot,.cur{animation:none}
+  .em,.trk,.sword,.dot,.cur,.cur-logo{animation:none}
   .cur{display:none}
   h2::after{width:84px;transition:none}
-}
-
-/* ===== YOUTUBE SHORT IN OUTREACH CARD ===== */
-.rv-img.video-card {
-  background: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.rv-img.video-card iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  border-radius: 16px;
-}
-/* ===== OFFICIAL LOGO IMAGE STYLING ===== */
-.logo-img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  border-radius: 8px;
-  flex: none;
-  display: block;
-}
-
-nav .logo-img {
-  width: 40px;
-  height: 40px;
-}
-
-.cur-logo {
-  width: 110px;
-  height: 110px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 24px rgba(230, 201, 118, .55));
-  animation: bob 2.6s ease-in-out infinite;
-}
-
-@media (max-width: 860px) {
-  .logo-img {
-    width: 36px;
-    height: 36px;
-  }
-  nav .logo-img {
-    width: 34px;
-    height: 34px;
-  }
 }
