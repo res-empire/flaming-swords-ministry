@@ -1741,3 +1741,38 @@ html.js .card.rv.in:hover{
     justify-content:center;
   }
 }
+
+/* ===== AUDIOMACK PODCAST EMBED ===== */
+.am-featured{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:28px;
+  box-shadow:0 20px 44px -26px rgba(8,22,74,.35);
+}
+
+.am-header{
+  margin-bottom:12px;
+}
+
+.am-embed-box{
+  width:100%;
+  border-radius:16px;
+  overflow:hidden;
+  background:#0B1230;
+}
+
+.am-embed-box iframe{
+  width:100% !important;
+  display:block;
+  border:0;
+  border-radius:16px;
+}
+
+@media(max-width:620px){
+  .am-featured{
+    padding:16px;
+  }
+}s
