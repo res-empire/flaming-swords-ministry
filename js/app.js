@@ -354,7 +354,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* =========================================================
-   9. MEDIA TABS & PLAYER
+   9. MEDIA TABS & PLAYER (AUDIOMACK EMBED + SIMULATED FALLBACK)
    ========================================================= */
 var TABS = [
     ["pod", "Podcasts"],
@@ -404,23 +404,32 @@ function drawPanel(fresh) {
   panel.className = fresh ? "fresh" : "";
   var html = "";
 
+  /* Audiomack player slot at top of Podcasts tab */
+  if (tab === "pod") {
+    var firstEmbed = POD.find(function (p) { return p[4]; });
+    html +=
+      '<div class="am-featured">' +
+      '<div class="am-header"><span class="kicker">NOW PLAYING · AUDIOMACK</span></div>' +
+      '<div id="amEmbedBox" class="am-embed-box">' +
+      (firstEmbed ? buildAudiomackIframe(firstEmbed) : "") +
+      "</div></div>";
+  }
+
   if (tab === "dev") {
     html +=
       '<div class="txt" style="margin-bottom:28px">' +
       "<h3>Today’s devotional</h3>" +
       "<cite>Romans 8:37 (KJV)</cite>" +
       "<p>“Nay, in all these things we are more than conquerors through him that loved us.”</p>" +
-      '<p style="margin-top:16px;font-size:1.1rem;font-family:var(--sans);color:var(--mut)">' +
-      "Write today’s reflection here. Keep it short enough to read in under a minute, and close with a prayer." +
-      "</p></div>";
+      "</div>";
   }
 
   if (tab === "hym") {
     html +=
       '<div class="txt" style="margin-bottom:28px">' +
       "<h3>Hymn title</h3>" +
-      "<cite>Add the author and source</cite>" +
-      "<p>Paste the hymn text here, one verse per paragraph. Use hymns you have the right to publish.</p>" +
+      "<cite>Flaming Swords Hymnal</cite>" +
+      "<p>Paste hymn text here.</p>" +
       "</div>";
   }
 
@@ -442,8 +451,7 @@ function drawPanel(fresh) {
           t[0] +
           "</b><small>" +
           t[1] +
-          " · " +
-          mmss(t[2]) +
+          (t[4] ? " · Audiomack" : " · " + mmss(t[2])) +
           "</small></div></div>"
         );
       })
@@ -459,13 +467,44 @@ function drawPanel(fresh) {
   });
 }
 
+function buildAudiomackIframe(item) {
+  return (
+    '<iframe src="' +
+    item[4] +
+    '" scrolling="no" width="100%" height="252" frameborder="0" title="' +
+    item[0] +
+    '"></iframe>'
+  );
+}
+
 function selectItem(key, index) {
+  var item = getTabData(key)[index];
+
+  /* If this item has an Audiomack embed, load it into the featured box */
+  if (item && item[4]) {
+    cur = { k: key, i: index, t: item };
+    playing = true;
+
+    var box = $("#amEmbedBox");
+    if (box) {
+      box.innerHTML = buildAudiomackIframe(item);
+    }
+
+    /* Hide the simulated timer player when using Audiomack */
+    var p = $("#player");
+    if (p) p.hidden = true;
+
+    drawPanel();
+    return;
+  }
+
   if (cur && cur.k === key && cur.i === index) {
     togglePlay();
     return;
   }
+
   stopPlayback();
-  cur = { k: key, i: index, t: getTabData(key)[index] };
+  cur = { k: key, i: index, t: item };
   pos = 0;
   drawPlayer();
   togglePlay();
@@ -481,7 +520,7 @@ function stopPlayback() {
 }
 
 function togglePlay() {
-  if (!cur) return;
+  if (!cur || cur.t[4]) return;
   playing = !playing;
   clearInterval(tm);
 
@@ -504,6 +543,10 @@ function togglePlay() {
 function drawPlayer() {
   var p = $("#player");
   if (!p || !cur) return;
+  if (cur.t[4]) {
+    p.hidden = true;
+    return;
+  }
 
   p.hidden = false;
   p.innerHTML =
@@ -530,7 +573,7 @@ function drawPlayer() {
 }
 
 function updatePlayer() {
-  if (!cur) return;
+  if (!cur || cur.t[4]) return;
 
   var playerBox = $("#player");
   if (playerBox) playerBox.classList.toggle("pl", playing);
