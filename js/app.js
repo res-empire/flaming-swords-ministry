@@ -115,6 +115,20 @@ var POD = [
     "https://audiomack.com/embed/flaming-swords/song/baba-ga-ju-aye-lo"
   ],
   [
+    "Songs Of Ascension",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/songs-of-ascension"
+  ],
+  [
+    "Gratitude Opens Doors",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/6b252aeb093ac"
+  ],
+  [
     "Goliath: The Must-Defeated Enemy",
     "Evangelist Adebayo Sunday Israel",
     252,
@@ -129,13 +143,6 @@ var POD = [
     "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/god-prepared-esther-olorun-mu-ra-esteri-sile"
   ],
   [
-    "Songs Of Ascension",
-    "Flaming Swords · Audiomack",
-    252,
-    "",
-    "https://audiomack.com/embed/flaming-swords/song/songs-of-ascension"
-  ],
-  [
     "Encounter, A Need for Revival",
     "Evangelist Adebayo Sunday Israel",
     252,
@@ -148,13 +155,6 @@ var POD = [
     252,
     "",
     "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/vision-a-need-for-revival"
-  ]
-    [
-    "Gratitude Opens Doors",
-    "Flaming Swords · Audiomack",
-    252,
-    "",
-    "https://audiomack.com/embed/flaming-swords/song/6b252aeb093ac"
   ],
 ];
 
