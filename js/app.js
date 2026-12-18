@@ -772,3 +772,61 @@ if (togBtn) {
     this.setAttribute("aria-expanded", isOpen);
   };
 }
+
+/* =========================================================
+   14. TESTIMONY TYPEWRITER SHOWCASE (MANDATES PAGE)
+   ========================================================= */
+(function () {
+  var el = document.getElementById("testimonyType");
+  if (!el) return;
+
+  var TESTIMONIES = [
+    "At Mega Worship Summit 9.0, the God of Multiplication broke long-standing delays and released instant testimonies.",
+    "Through Household Prayer Chamber, generational chains were shattered and families received mercy and open doors.",
+    "In our Outreach to the Needy, God turned little into plenty — providing food, scholarships, and hope to many.",
+    "Through SOSBI, thirsty souls encountered the undiluted Word and their lives were transformed forever.",
+    "In Holy Ghost Hub, men and women learned to command their mornings and walk in divine victory."
+  ];
+
+  var tIndex = 0;
+  var cIndex = 0;
+  var deleting = false;
+  var timer = null;
+
+  function tick() {
+    var current = TESTIMONIES[tIndex];
+
+    if (!deleting) {
+      el.textContent = current.slice(0, cIndex + 1);
+      cIndex++;
+
+      if (cIndex === current.length) {
+        deleting = true;
+        timer = setTimeout(tick, 2200);
+        return;
+      }
+      timer = setTimeout(tick, 38);
+    } else {
+      el.textContent = current.slice(0, cIndex - 1);
+      cIndex--;
+
+      if (cIndex === 0) {
+        deleting = false;
+        tIndex = (tIndex + 1) % TESTIMONIES.length;
+        timer = setTimeout(tick, 450);
+        return;
+      }
+      timer = setTimeout(tick, 18);
+    }
+  }
+
+  // Respect reduced motion
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = TESTIMONIES[0];
+    var caret = document.querySelector(".type-caret");
+    if (caret) caret.style.display = "none";
+    return;
+  }
+
+  timer = setTimeout(tick, 600);
+})();
