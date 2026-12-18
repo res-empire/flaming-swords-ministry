@@ -1522,3 +1522,222 @@ html.js .card.rv.in:hover{
     min-height:3.4em;
   }
 }
+
+/* ===== HPC LIVE VOICE CALL CARD (Flyer-Inspired) ===== */
+.hpc-live-card{
+  position:relative;
+  border-radius:24px;
+  overflow:hidden;
+  background:#120612;
+  color:#fff;
+  padding:34px 32px;
+  border:2px solid rgba(230,201,118,.55);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.65);
+}
+
+.hpc-live-bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(180, 20, 40, .55), transparent 55%),
+    radial-gradient(circle at 85% 70%, rgba(15, 46, 122, .75), transparent 55%),
+    #0b0612;
+  z-index:0;
+}
+
+.hpc-live-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(115deg, rgba(5,10,28,.88) 0%, rgba(40,6,16,.68) 55%, rgba(8,22,74,.84) 100%);
+  z-index:1;
+}
+
+.hpc-live-top,
+.hpc-live-main{
+  position:relative;
+  z-index:2;
+}
+
+.hpc-live-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+}
+
+.hpc-brand{
+  font:700 .8rem/1 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--gold2);
+}
+
+.hpc-live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(230,201,118,.55);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.84rem;
+}
+
+.live-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#ff2e3b;
+  box-shadow:0 0 0 0 rgba(255,46,59,.7);
+  animation:livePulse 1.5s infinite;
+  display:inline-block;
+}
+
+@keyframes livePulse{
+  0%{box-shadow:0 0 0 0 rgba(255,46,59,.75);}
+  70%{box-shadow:0 0 0 10px rgba(255,46,59,0);}
+  100%{box-shadow:0 0 0 0 rgba(255,46,59,0);}
+}
+
+.hpc-live-main{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:28px;
+  align-items:center;
+}
+
+.hpc-hello{
+  display:inline-block;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.25rem;
+  color:#fff;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  margin-bottom:8px;
+}
+
+.hpc-big-title{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height:1.02;
+  color:#FFD21E;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  text-shadow:0 4px 0 rgba(0,0,0,.65), 0 0 26px rgba(255,210,30,.35);
+  margin:0 0 14px;
+}
+
+.hpc-big-title span{
+  display:block;
+  color:#FFD21E;
+}
+
+.hpc-tagline{
+  color:#E8ECFA;
+  max-width:48ch;
+  margin-bottom:22px;
+  font-size:1.02rem;
+}
+
+.hpc-join-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.hpc-join-btn{
+  background:#25D366;
+  border-color:#25D366;
+  color:#052E16;
+  font-weight:800;
+  box-shadow:0 12px 26px -10px rgba(37,211,102,.75);
+}
+.hpc-join-btn:hover{
+  background:#1ebe5b;
+  border-color:#1ebe5b;
+}
+
+.hpc-testimony-line{
+  font-size:.88rem;
+  color:#D5DDF5;
+  margin:0;
+}
+.hpc-testimony-line strong{
+  color:var(--gold2);
+}
+
+/* Schedule Box */
+.hpc-schedule-box{
+  background:rgba(15, 20, 40, .85);
+  border:2px solid rgba(230,201,118,.55);
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  display:grid;
+  gap:10px;
+}
+.hpc-sched-label{
+  font-weight:800;
+  color:var(--gold2);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-size:.95rem;
+}
+.hpc-slot{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  padding:12px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+.hpc-slot b{
+  font:800 1.05rem var(--sans);
+  color:#fff;
+  letter-spacing:.06em;
+}
+.hpc-slot span{
+  font:700 1.15rem var(--sans);
+  color:#FFD21E;
+}
+.hpc-schedule-box small{
+  color:#B7C2E0;
+  font-size:.78rem;
+}
+
+@media(max-width:960px){
+  .hpc-live-main{
+    grid-template-columns:1fr;
+  }
+  .hpc-schedule-box{
+    max-width:320px;
+    margin:0 auto;
+  }
+}
+
+@media(max-width:620px){
+  .hpc-live-card{
+    padding:24px 20px;
+  }
+  .hpc-live-top{
+    justify-content:center;
+    text-align:center;
+  }
+  .hpc-big-title{
+    font-size:2.35rem;
+  }
+  .hpc-hello{
+    font-size:1.05rem;
+  }
+  .hpc-join-row{
+    justify-content:center;
+  }
+}
