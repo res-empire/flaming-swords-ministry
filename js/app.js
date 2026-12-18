@@ -15,6 +15,40 @@
    13. HASH ROUTER & MOBILE MENU
    ========================================================= */
 
+   /* =========================================================
+   15. HPC LIVE STATUS (Wed & Thu · 9:00 PM WAT)
+   ========================================================= */
+(function () {
+  var statusEl = document.getElementById("hpcLiveStatus");
+  if (!statusEl) return;
+
+  var LIVE_URL = "https://call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO";
+
+  // Always ensure the main join button points to the WhatsApp voice link
+  document.querySelectorAll('a[href*="call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO"]').forEach(function (a) {
+    a.href = LIVE_URL;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  // Compute current time in Nigeria (WAT = UTC+1)
+  var now = new Date();
+  var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+  var wat = new Date(utc + 3600000);
+
+  var day = wat.getDay(); // 0=Sun, 3=Wed, 4=Thu
+  var hour = wat.getHours();
+
+  var isWedOrThu = day === 3 || day === 4;
+  var isLiveWindow = isWedOrThu && hour >= 20; // from 8:00 PM WAT into the night
+
+  if (isLiveWindow) {
+    statusEl.textContent = "LIVE NOW · Wed & Thu 9:00 PM (WAT)";
+  } else {
+    statusEl.textContent = "Every Wed & Thu · 9:00 PM (WAT)";
+  }
+})();
+
 /* =========================================================
    1. CONFIG — EDIT THESE
    ========================================================= */
