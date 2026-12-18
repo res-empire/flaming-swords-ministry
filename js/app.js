@@ -668,13 +668,65 @@ function drawPanel(fresh) {
       "</div></div>";
   }
 
+  /* ===== DAILY HYMNALS (SYNCED WITH DEVOTIONALS) ===== */
   if (tab === "hym") {
+    var activeHymn =
+      cur && cur.k === "hym" && cur.t
+        ? cur.t
+        : HYMNS[0];
+
+    var lyricsHtml = activeHymn.lyrics
+      .map(function (line) {
+        return "<p>" + line + "</p>";
+      })
+      .join("");
+
     html +=
-      '<div class="txt" style="margin-bottom:28px">' +
-      "<h3>Hymn title</h3>" +
-      "<cite>Flaming Swords Hymnal</cite>" +
-      "<p>Paste hymn text here.</p>" +
+      '<div class="hymn-reader">' +
+      '<div class="hymn-meta">' +
+      '<span class="dev-date-badge">' + activeHymn.dayLabel + ' · ' + activeHymn.scripture + '</span>' +
+      '<span class="dev-brand-tag">' + activeHymn.hymnalNo + '</span>' +
+      "</div>" +
+      '<h3 class="dev-title">' + activeHymn.title + "</h3>" +
+      '<p class="dev-topic">Synchronized with: ' + activeHymn.topic + "</p>" +
+      '<div class="hymn-lyrics">' + lyricsHtml + "</div>" +
+      (activeHymn.excerptOnly
+        ? '<p class="hymn-copyright">Excerpt only — full hymn available on Hymnal.net.</p>'
+        : "") +
+      '<div style="margin-top:18px">' +
+      '<a class="btn sm" href="' + activeHymn.url + '" target="_blank" rel="noopener">Open Full Hymn on Hymnal.net →</a>' +
+      "</div>" +
       "</div>";
+
+    html +=
+      '<div class="list hymn-list">' +
+      HYMNS.map(function (h, i) {
+        var on = cur && cur.k === "hym" && cur.i === i;
+        return (
+          '<div class="row' + (on ? " cur" : "") + '">' +
+          '<button class="ic" data-hymn="' + i + '" aria-label="Open ' + h.title + '">' +
+          ico("play") +
+          "</button>" +
+          '<div class="t"><b>' + h.title + "</b>" +
+          "<small>" + h.dayLabel + " · " + h.hymnalNo + " · " + h.topic + "</small></div>" +
+          "</div>"
+        );
+      }).join("") +
+      "</div>";
+
+    panel.innerHTML = html;
+
+    $$("#panel [data-hymn]").forEach(function (b) {
+      b.onclick = function () {
+        var idx = +b.dataset.hymn;
+        cur = { k: "hym", i: idx, t: HYMNS[idx] };
+        var p = $("#player");
+        if (p) p.hidden = true;
+        drawPanel(true);
+      };
+    });
+
+    return;
   }
 
   html +=
