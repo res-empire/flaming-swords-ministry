@@ -1776,3 +1776,241 @@ html.js .card.rv.in:hover{
     padding:16px;
   }
 }
+
+/* ===== DAILY DEVOTIONAL PAGE ===== */
+.dev-archive-bar{
+  margin-bottom:34px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+
+.dev-days{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+
+.dev-day-btn{
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:999px;
+  padding:9px 16px;
+  font-weight:600;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:all .2s;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.dev-day-btn:hover{
+  border-color:var(--gold);
+  color:var(--royal);
+}
+.dev-day-btn.active{
+  background:var(--navy);
+  color:var(--gold2);
+  border-color:var(--navy);
+}
+.dev-day-btn small{
+  font-size:.72rem;
+  opacity:.75;
+  font-weight:500;
+}
+
+/* Devotional Reader Card */
+.dev-reader{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:5px solid var(--gold);
+  border-radius:24px;
+  padding:44px 46px;
+  box-shadow:0 30px 60px -34px rgba(8,22,74,.35);
+  max-width:900px;
+  margin:0 auto;
+}
+
+.dev-meta-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.dev-date-badge{
+  display:inline-block;
+  background:var(--gold2);
+  color:var(--navy);
+  font-weight:700;
+  font-size:.82rem;
+  padding:5px 14px;
+  border-radius:999px;
+  letter-spacing:.04em;
+}
+
+.dev-brand-tag{
+  font:700 .78rem var(--sans);
+  color:var(--gold);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.dev-title{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,2.9rem);
+  line-height:1.15;
+  color:var(--ink);
+  margin:0 0 8px;
+}
+
+.dev-topic{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.35rem;
+  color:var(--royal);
+  margin:0 0 26px;
+}
+:root[data-theme="dark"] .dev-topic{color:var(--gold2);}
+
+.dev-scripture-block{
+  background:var(--bg2);
+  border-left:4px solid var(--gold);
+  border-radius:14px;
+  padding:22px 26px;
+  margin-bottom:28px;
+}
+.dev-scripture-block h4{
+  font:700 .8rem var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin:0 0 12px;
+}
+.dev-scripture-item{
+  margin-bottom:14px;
+}
+.dev-scripture-item:last-child{margin-bottom:0;}
+.dev-scripture-item p{
+  font-family:var(--serif);
+  font-size:1.28rem;
+  line-height:1.6;
+  color:var(--ink);
+  margin:0 0 6px;
+}
+.dev-scripture-item cite{
+  font:600 .88rem var(--sans);
+  color:var(--mut);
+  font-style:normal;
+}
+
+/* Quote / Core Insight */
+.dev-quote{
+  background:linear-gradient(135deg,var(--navy),var(--royal));
+  color:#fff;
+  border-radius:18px;
+  padding:28px 32px;
+  font-family:var(--serif);
+  font-size:1.32rem;
+  line-height:1.65;
+  margin-bottom:30px;
+  box-shadow:0 18px 36px -22px rgba(8,22,74,.55);
+}
+
+/* Story / Illustration Box */
+.dev-story{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 28px;
+  margin-bottom:28px;
+  font-size:1.03rem;
+  line-height:1.75;
+  color:var(--ink);
+}
+.dev-story p{margin-bottom:14px;}
+.dev-story p:last-child{margin-bottom:0;}
+.dev-story strong{color:var(--royal);}
+:root[data-theme="dark"] .dev-story strong{color:var(--gold2);}
+
+/* Main Body Text */
+.dev-body{
+  font-size:1.06rem;
+  line-height:1.8;
+  color:var(--ink);
+  margin-bottom:26px;
+}
+.dev-body p{margin-bottom:16px;}
+.dev-body ul{
+  margin:0 0 16px 20px;
+  padding:0;
+}
+.dev-body li{margin-bottom:8px;}
+
+.dev-callout{
+  background:rgba(200,162,74,.12);
+  border-left:4px solid var(--gold);
+  border-radius:12px;
+  padding:18px 22px;
+  font-weight:600;
+  color:var(--ink);
+  margin:22px 0;
+}
+
+/* Prayer Box */
+.dev-prayer{
+  background:var(--navy);
+  color:#E8ECFA;
+  border-radius:20px;
+  padding:30px 34px;
+  margin:30px 0 24px;
+  border:1px solid rgba(230,201,118,.35);
+}
+.dev-prayer h4{
+  font:700 .82rem var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold2);
+  margin:0 0 14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.dev-prayer p{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  line-height:1.7;
+  color:#fff;
+  margin:0;
+}
+
+.dev-signature{
+  text-align:center;
+  font:700 1.15rem var(--serif);
+  color:var(--gold);
+  letter-spacing:.06em;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
+@media(max-width:860px){
+  .dev-reader{
+    padding:28px 22px;
+  }
+  .dev-quote{
+    padding:22px 20px;
+    font-size:1.15rem;
+  }
+  .dev-story{
+    padding:20px;
+  }
+  .dev-prayer{
+    padding:24px 20px;
+  }
+  .dev-prayer p{
+    font-size:1.12rem;
+  }
+}
