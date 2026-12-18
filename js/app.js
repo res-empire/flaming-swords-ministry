@@ -604,7 +604,7 @@ var TABS = [
   playing = false;
 
 function getTabData(key) {
-  return { pod: POD, dev: DEV, hym: HYM }[key];
+  return { pod: POD, dev: DEV, hym: HYMNS }[key];
 }
 
 function drawTabs() {
