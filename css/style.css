@@ -1968,3 +1968,59 @@ html.js .card.rv.in:hover{
   .dev-prayer{padding:24px 20px}
   .dev-prayer p{font-size:1.12rem}
 }
+
+/* ===== DAILY HYMNALS READER ===== */
+.hymn-reader{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:20px;
+  padding:30px 34px;
+  margin-bottom:28px;
+  box-shadow:0 24px 50px -30px rgba(8,22,74,.35);
+}
+
+.hymn-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.hymn-lyrics{
+  font-family:var(--serif);
+  font-size:1.28rem;
+  line-height:1.8;
+  color:var(--ink);
+  margin-top:16px;
+}
+.hymn-lyrics p{
+  margin-bottom:14px;
+}
+.hymn-lyrics p:last-child{
+  margin-bottom:0;
+}
+
+.hymn-copyright{
+  font-size:.86rem;
+  color:var(--mut);
+  margin-top:14px;
+  font-style:italic;
+}
+
+.hymn-list .row .ic{
+  background:var(--gold2);
+  color:var(--navy);
+  border-color:var(--gold2);
+}
+
+@media(max-width:860px){
+  .hymn-reader{
+    padding:22px 20px;
+  }
+  .hymn-lyrics{
+    font-size:1.12rem;
+  }
+}
