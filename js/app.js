@@ -1,53 +1,22 @@
 /* =========================================================
    FLAMING SWORDS MINISTRY — APP SCRIPT
    1. CONFIG
-   2. CONTENT DATA (including 6 Audiomack Podcasts)
+   2. CONTENT DATA (10 Audiomack Podcasts)
    3. HELPERS
    4. LINK BINDINGS (WhatsApp / Telegram)
    5. EMBEDS (YouTube / Mixlr)
    6. RENDER MANDATES
    7. RENDER BLOG
    8. MWS COUNTDOWN
-   9. MEDIA TABS & PLAYER (Audiomack Embed + Fallback)
+   9. MEDIA TABS & PLAYER (Podcasts + Daily Hymnals only)
    10. ANIMATIONS & PARALLAX
    11. SCROLL PROGRESS
    12. INTERSECTION OBSERVER (REVEAL)
    13. HASH ROUTER & MOBILE MENU
    14. TESTIMONY TYPEWRITER SHOWCASE
    15. HPC LIVE STATUS (Wed & Thu · 9:00 PM WAT)
+   16. DAILY DEVOTIONAL SYSTEM (18th – 31st Dec 2026)
    ========================================================= */
-
-/* =========================================================
-   15. HPC LIVE STATUS (Wed & Thu · 9:00 PM WAT)
-   ========================================================= */
-(function () {
-  var statusEl = document.getElementById("hpcLiveStatus");
-  if (!statusEl) return;
-
-  var LIVE_URL = "https://call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO";
-
-  document.querySelectorAll('a[href*="call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO"]').forEach(function (a) {
-    a.href = LIVE_URL;
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-
-  var now = new Date();
-  var utc = now.getTime() + now.getTimezoneOffset() * 60000;
-  var wat = new Date(utc + 3600000);
-
-  var day = wat.getDay(); // 0=Sun, 3=Wed, 4=Thu
-  var hour = wat.getHours();
-
-  var isWedOrThu = day === 3 || day === 4;
-  var isLiveWindow = isWedOrThu && hour >= 20; // from 8:00 PM WAT
-
-  if (isLiveWindow) {
-    statusEl.textContent = "LIVE NOW · Wed & Thu 9:00 PM (WAT)";
-  } else {
-    statusEl.textContent = "Every Wed & Thu · 9:00 PM (WAT)";
-  }
-})();
 
 /* =========================================================
    1. CONFIG — EDIT THESE
@@ -135,7 +104,7 @@ var POD = [
     "",
     "https://audiomack.com/embed/flaming-swords/song/touch-me-one-more-time"
   ],
-    [
+  [
     "We Raise Our Sound",
     "Flaming Swords · Audiomack",
     252,
@@ -170,9 +139,16 @@ var POD = [
     "",
     "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/vision-a-need-for-revival"
   ],
+  [
+    "Who Is Like You, O Lord (Cover)",
+    "Comfort Ioryue · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/comfortioryue1/song/who-is-like-you-o-lord-cover"
+  ]
 ];
 
-/* Daily Devotionals: [title, scripture/source, duration-seconds] */
+/* Daily Devotionals audio list (kept for Download Center only) */
 var DEV = [
   ["Day 1 · More Than a Conqueror", "Romans 8:37", 300],
   ["Day 2 · Mind Renewed, Calling Secure", "Daily devotional", 280],
@@ -412,11 +388,10 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* =========================================================
-   9. MEDIA TABS & PLAYER (AUDIOMACK EMBED + FALLBACK)
+   9. MEDIA TABS & PLAYER (Podcasts + Daily Hymnals)
    ========================================================= */
 var TABS = [
     ["pod", "Podcasts"],
-    ["dev", "Daily Devotionals"],
     ["hym", "Daily Hymnals"]
   ],
   cur = null,
@@ -491,15 +466,6 @@ function drawPanel(fresh) {
       "</div></div>";
   }
 
-  if (tab === "dev") {
-    html +=
-      '<div class="txt" style="margin-bottom:28px">' +
-      "<h3>Today’s devotional</h3>" +
-      "<cite>Romans 8:37 (KJV)</cite>" +
-      "<p>“Nay, in all these things we are more than conquerors through him that loved us.”</p>" +
-      "</div>";
-  }
-
   if (tab === "hym") {
     html +=
       '<div class="txt" style="margin-bottom:28px">' +
@@ -549,7 +515,7 @@ function selectItem(key, index) {
   /* Audiomack embedded podcast */
   if (item && item[4]) {
     if (cur && cur.k === key && cur.i === index) {
-      return; // already loaded in the Audiomack box
+      return;
     }
 
     stopPlayback();
@@ -969,6 +935,38 @@ if (togBtn) {
   }
 
   timer = setTimeout(tick, 600);
+})();
+
+/* =========================================================
+   15. HPC LIVE STATUS (Wed & Thu · 9:00 PM WAT)
+   ========================================================= */
+(function () {
+  var statusEl = document.getElementById("hpcLiveStatus");
+  if (!statusEl) return;
+
+  var LIVE_URL = "https://call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO";
+
+  document.querySelectorAll('a[href*="call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO"]').forEach(function (a) {
+    a.href = LIVE_URL;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  var now = new Date();
+  var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+  var wat = new Date(utc + 3600000);
+
+  var day = wat.getDay();
+  var hour = wat.getHours();
+
+  var isWedOrThu = day === 3 || day === 4;
+  var isLiveWindow = isWedOrThu && hour >= 20;
+
+  if (isLiveWindow) {
+    statusEl.textContent = "LIVE NOW · Wed & Thu 9:00 PM (WAT)";
+  } else {
+    statusEl.textContent = "Every Wed & Thu · 9:00 PM (WAT)";
+  }
 })();
 
 /* =========================================================
