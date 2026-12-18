@@ -135,6 +135,13 @@ var POD = [
     "",
     "https://audiomack.com/embed/flaming-swords/song/touch-me-one-more-time"
   ],
+    [
+    "We Raise Our Sound",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/we-raise-our-sound"
+  ],
   [
     "Goliath: The Must-Defeated Enemy",
     "Evangelist Adebayo Sunday Israel",
