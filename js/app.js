@@ -1,21 +1,23 @@
 /* =========================================================
    FLAMING SWORDS MINISTRY — APP SCRIPT
    1. CONFIG
-   2. CONTENT DATA
+   2. CONTENT DATA (including 6 Audiomack Podcasts)
    3. HELPERS
    4. LINK BINDINGS (WhatsApp / Telegram)
    5. EMBEDS (YouTube / Mixlr)
    6. RENDER MANDATES
    7. RENDER BLOG
    8. MWS COUNTDOWN
-   9. MEDIA TABS & PLAYER
+   9. MEDIA TABS & PLAYER (Audiomack Embed + Fallback)
    10. ANIMATIONS & PARALLAX
    11. SCROLL PROGRESS
    12. INTERSECTION OBSERVER (REVEAL)
    13. HASH ROUTER & MOBILE MENU
+   14. TESTIMONY TYPEWRITER SHOWCASE
+   15. HPC LIVE STATUS (Wed & Thu · 9:00 PM WAT)
    ========================================================= */
 
-   /* =========================================================
+/* =========================================================
    15. HPC LIVE STATUS (Wed & Thu · 9:00 PM WAT)
    ========================================================= */
 (function () {
@@ -24,14 +26,12 @@
 
   var LIVE_URL = "https://call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO";
 
-  // Always ensure the main join button points to the WhatsApp voice link
   document.querySelectorAll('a[href*="call.whatsapp.com/voice/f2klkq0dA4T5SN7NbLK5DO"]').forEach(function (a) {
     a.href = LIVE_URL;
     a.target = "_blank";
     a.rel = "noopener";
   });
 
-  // Compute current time in Nigeria (WAT = UTC+1)
   var now = new Date();
   var utc = now.getTime() + now.getTimezoneOffset() * 60000;
   var wat = new Date(utc + 3600000);
@@ -40,7 +40,7 @@
   var hour = wat.getHours();
 
   var isWedOrThu = day === 3 || day === 4;
-  var isLiveWindow = isWedOrThu && hour >= 20; // from 8:00 PM WAT into the night
+  var isLiveWindow = isWedOrThu && hour >= 20; // from 8:00 PM WAT
 
   if (isLiveWindow) {
     statusEl.textContent = "LIVE NOW · Wed & Thu 9:00 PM (WAT)";
@@ -53,9 +53,9 @@
    1. CONFIG — EDIT THESE
    ========================================================= */
 var CFG = {
-  whatsapp: "https://chat.whatsapp.com/D8htzjaiRKaDjYppVSHAJp?mode=wwt", // HPC community
+  whatsapp: "https://chat.whatsapp.com/D8htzjaiRKaDjYppVSHAJp?mode=wwt",
   telegram: "https://t.me/flammingswordsministry",
-  mwsDate: "2027-02-28T15:00:00+01:00", // Next Mega Worship Summit
+  mwsDate: "2027-02-28T15:00:00+01:00",
   youtube: "https://www.youtube.com/embed/RFPAD8iS9l0?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&loop=1&playlist=RFPAD8iS9l0",
   mixlr: ""
 };
@@ -66,7 +66,7 @@ var CFG = {
 
 /* Mandates: [code, title, description, meta, featured?] */
 var MAND = [
-   [
+  [
     "SOSBI",
     "School of the Holy Spirit Bible Institute",
     "Trains children, teenagers, youths, believers, and every thirsty soul or ministry hungry to know God more through His undiluted Word and sound Bible training, with a divine focus on biblical truth as instructed by the Holy Spirit.",
@@ -105,11 +105,50 @@ var MAND = [
   ]
 ];
 
-/* Podcasts: [title, source, duration-seconds] */
+/* Podcasts: [title, source, duration-seconds, mp3Url, audiomackEmbedUrl] */
 var POD = [
-  ["Rising as a Giant", "Flaming Swords Podcast", 2412],
-  ["The Power of Household Prayer", "Flaming Swords Podcast", 1840],
-  ["Fighting From Victory", "Flaming Swords Podcast", 2105]
+  [
+    "Baba Ga Ju Aye Lo",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/baba-ga-ju-aye-lo"
+  ],
+  [
+    "Goliath: The Must-Defeated Enemy",
+    "Evangelist Adebayo Sunday Israel",
+    252,
+    "",
+    "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/goliath-the-must-defeated-enemy"
+  ],
+  [
+    "God Prepared Esther (Olorun Mu Ra Esteri Sile)",
+    "Evangelist Adebayo Sunday Israel",
+    252,
+    "",
+    "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/god-prepared-esther-olorun-mu-ra-esteri-sile"
+  ],
+  [
+    "Songs Of Ascension",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/songs-of-ascension"
+  ],
+  [
+    "Encounter, A Need for Revival",
+    "Evangelist Adebayo Sunday Israel",
+    252,
+    "",
+    "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/encounter-a-need-for-revival"
+  ],
+  [
+    "Vision, A Need for Revival",
+    "Evangelist Adebayo Sunday Israel",
+    252,
+    "",
+    "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/vision-a-need-for-revival"
+  ]
 ];
 
 /* Daily Devotionals: [title, scripture/source, duration-seconds] */
@@ -198,8 +237,6 @@ function ico(name) {
 $$("[data-wa]").forEach(function (a) {
   a.addEventListener("click", function (e) {
     var href = a.getAttribute("href");
-
-    // Keep dedicated external WhatsApp links (e.g., MWS group) intact
     if (href && href.indexOf("http") === 0) {
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener");
@@ -354,7 +391,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* =========================================================
-   9. MEDIA TABS & PLAYER (AUDIOMACK EMBED + SIMULATED FALLBACK)
+   9. MEDIA TABS & PLAYER (AUDIOMACK EMBED + FALLBACK)
    ========================================================= */
 var TABS = [
     ["pod", "Podcasts"],
@@ -397,6 +434,16 @@ function drawTabs() {
   });
 }
 
+function buildAudiomackIframe(item) {
+  return (
+    '<iframe src="' +
+    item[4] +
+    '" scrolling="no" width="100%" height="252" frameborder="0" title="' +
+    item[0] +
+    '"></iframe>'
+  );
+}
+
 function drawPanel(fresh) {
   var panel = $("#panel");
   if (!panel) return;
@@ -406,12 +453,20 @@ function drawPanel(fresh) {
 
   /* Audiomack player slot at top of Podcasts tab */
   if (tab === "pod") {
-    var firstEmbed = POD.find(function (p) { return p[4]; });
+    var activePod =
+      cur && cur.k === "pod" && cur.t && cur.t[4]
+        ? cur.t
+        : POD.find(function (p) {
+            return p[4];
+          });
+
     html +=
       '<div class="am-featured">' +
-      '<div class="am-header"><span class="kicker">NOW PLAYING · AUDIOMACK</span></div>' +
+      '<div class="am-header"><span class="kicker">NOW PLAYING · AUDIOMACK' +
+      (activePod ? " · " + activePod[0].toUpperCase() : "") +
+      "</span></div>" +
       '<div id="amEmbedBox" class="am-embed-box">' +
-      (firstEmbed ? buildAudiomackIframe(firstEmbed) : "") +
+      (activePod ? buildAudiomackIframe(activePod) : "") +
       "</div></div>";
   }
 
@@ -467,34 +522,23 @@ function drawPanel(fresh) {
   });
 }
 
-function buildAudiomackIframe(item) {
-  return (
-    '<iframe src="' +
-    item[4] +
-    '" scrolling="no" width="100%" height="252" frameborder="0" title="' +
-    item[0] +
-    '"></iframe>'
-  );
-}
-
 function selectItem(key, index) {
   var item = getTabData(key)[index];
 
-  /* If this item has an Audiomack embed, load it into the featured box */
+  /* Audiomack embedded podcast */
   if (item && item[4]) {
+    if (cur && cur.k === key && cur.i === index) {
+      return; // already loaded in the Audiomack box
+    }
+
+    stopPlayback();
     cur = { k: key, i: index, t: item };
     playing = true;
 
-    var box = $("#amEmbedBox");
-    if (box) {
-      box.innerHTML = buildAudiomackIframe(item);
-    }
-
-    /* Hide the simulated timer player when using Audiomack */
     var p = $("#player");
     if (p) p.hidden = true;
 
-    drawPanel();
+    drawPanel(true);
     return;
   }
 
@@ -776,7 +820,6 @@ function replayView(viewId) {
     observer.observe(el);
   });
 
-  /* Ensure mandates & blog cards always become visible */
   if (viewId === "mandates" || viewId === "blog") {
     $$("#v-" + viewId + " .card").forEach(function (el) {
       el.classList.add("in");
@@ -858,7 +901,7 @@ if (togBtn) {
   if (!el) return;
 
   var TESTIMONIES = [
-     "At MWS, God changed a positive HIV test to negative in the life of a sister—one of our guest ministers—after she praised God wholeheartedly as though she had no issue.",
+    "At MWS, God changed a positive HIV test to negative in the life of a sister—one of our guest ministers—after she praised God wholeheartedly as though she had no issue.",
     "At MWS, God healed a lady from a monthly flow that refused to stop for months, after she praised God deeply and danced like David.",
     "At MWS 8.0, a seven-year-old child was imparted by the Holy Spirit and continued in the heavenly atmosphere of worship at home, leaving his parents amazed.",
     "At Flaming Swords, many Muslim families have been visited by the Lord and converted to Christ after witnessing His mighty, notable signs and wonders.",
@@ -897,7 +940,6 @@ if (togBtn) {
     }
   }
 
-  // Respect reduced motion
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     el.textContent = TESTIMONIES[0];
     var caret = document.querySelector(".type-caret");
