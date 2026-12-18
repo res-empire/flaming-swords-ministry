@@ -970,3 +970,536 @@ if (togBtn) {
 
   timer = setTimeout(tick, 600);
 })();
+
+/* =========================================================
+   16. DAILY DEVOTIONAL SYSTEM (18th – 31st Dec 2026)
+   ========================================================= */
+(function () {
+  var daysBox = document.getElementById("devDays");
+  var reader = document.getElementById("devReader");
+  if (!daysBox || !reader) return;
+
+  var DEVOTIONALS = [
+    {
+      date: "2026-12-18",
+      dayLabel: "18th Dec",
+      dateFull: "Friday, 18th December 2026",
+      title: "Daily Dose: Returning to Your First Love",
+      topic: "Return Back To Your First Love",
+      scriptures: [
+        {
+          ref: "Jude 1:21 (KJV)",
+          text: "Keep yourselves in the love of God, looking for the mercy of our Lord Jesus Christ unto eternal life."
+        },
+        {
+          ref: "John 15:9 (KJV)",
+          text: "As the Father hath loved me, so have I loved you: continue ye in my love."
+        }
+      ],
+      quote: "Everything existing in this world exists by a spiritual influence. On the Altar of Obedience, we transact with God; but you must choose the right influence by yielding to Him as your only hope and guide.",
+      story: [
+        "Imagine a seasoned pilot entrusted with a magnificent, high-altitude aircraft. The manual is clear: to maintain this particular flight, a specific, unyielding energy is required. The pilot is warned that if the energy drops, the plane will not gently glide; it will violently crash.",
+        "Yet, mid-flight, the pilot gets distracted by the world below. He becomes overly familiar with the controls and disobeys the control tower, assuming that because he has flown for years, his experience will excuse his negligence.",
+        "Suddenly, the engines sputter. The tragedy is not just the crash; it is the heartbreaking reality that the pilot chose the drop."
+      ],
+      body: [
+        "Beloved, does this not mirror the reality of our spiritual lives? You have a certain energy required to keep you on a particular flight in life. When it drops, you will crash.",
+        "Everything existing in this world exists by a spiritual influence. The critical question you must ask yourself today is: Which influence am I yielding to? Have you subtly left your first love?",
+        "Life does not exist in emptiness. Whatever situation you find yourself in right now is a direct result of what you have agreed to and accepted. Life is a choice; you choose how you want life to be for you. It is your heart and your decisions that decide your destiny.",
+        "To return to your first love, you must choose the right influence by yielding to God and His bidding. When you do this, you step onto the Altar of Obedience, where we transact with God. This is a season of restoration — A CALL FOR RESTORATION!",
+        "If you want God to make things easy for you, you must put Him first and put His will and kingdom first (Matthew 6:33: “But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.”). Those who put God’s Kingdom first will have everything greater added to their lives.",
+        "However, be warned: when you become overly familiar with Grace and choose to disobey God, that Grace will be exhausted. If you are obedient to God, He gives you power per time. But God will not deliver anything to any man without you doing something. He is calling you back.",
+        "Remember therefore from whence thou art fallen, and repent, and do the first works (Revelation 2:5). Stop living on the empty assumption that just because you are reading this, things will change. Written or reading words do not change lives.",
+        "What will you do with this Word? Only the Word you receive and act upon will transform your life. Will you return to your first love today?"
+      ],
+      action: "Beloved, let us pray:",
+      prayer: "Heavenly Father, we humbly return to our First Love. Forgive us for the times we yielded to the wrong spiritual influences and became overly familiar with Your Grace while disobeying Your voice. Today, we choose to put You and Your Kingdom first. We lay our life upon the Altar of Obedience; transact with us as we obey Your bidding, restore and revive our Altar of Love, Faith and Obedience, and give us the power to remain in Your love, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-19",
+      dayLabel: "19th Dec",
+      dateFull: "Saturday, 19th December 2026",
+      title: "Daily Dose: The Unchanging Love of God",
+      topic: "God’s Love Never Fails",
+      scriptures: [
+        {
+          ref: "Jeremiah 31:3 (KJV)",
+          text: "The LORD hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee."
+        },
+        {
+          ref: "Romans 8:38-39 (KJV)",
+          text: "For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord."
+        }
+      ],
+      quote: "God’s love is not earned by performance; it is received by revelation and kept by abiding.",
+      story: [
+        "A father watches his child stumble, fall, and dirty their clothes in the mud. The child fears rejection, but the father lifts the child, cleanses the wounds, and restores them to the table. That is a glimpse of Calvary’s love."
+      ],
+      body: [
+        "Many believers serve God out of fear or pressure, believing they must constantly perform to keep His affection. But the Word declares that God’s love toward you is everlasting.",
+        "Even when you fall short, His arms remain open for restoration when you repent. What separates men from God is not the absence of His love, but unbelief and stubbornness in sin.",
+        "Rest today in the assurance that you are loved by the Father. Because He loves you, He disciplines you, guides you, and preserves you until the end.",
+        "Let the revelation of His love drive out fear and empower you to love Him back in obedience and devotion."
+      ],
+      action: "Confess this today:",
+      prayer: "Father, thank You for loving me with an everlasting love. I refuse to live in fear or condemnation. I abide in Your love and walk in the assurance that nothing can separate me from You in Christ Jesus. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-20",
+      dayLabel: "20th Dec",
+      dateFull: "Sunday, 20th December 2026",
+      title: "Daily Dose: The Power of a Grateful Heart",
+      topic: "Gratitude",
+      scriptures: [
+        {
+          ref: "1 Thessalonians 5:18 (KJV)",
+          text: "In every thing give thanks: for this is the will of God in Christ Jesus concerning you."
+        },
+        {
+          ref: "Psalm 100:4 (KJV)",
+          text: "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."
+        }
+      ],
+      quote: "Gratitude is the key that unlocks the gate of God’s presence and the multiplier of little into much.",
+      story: [
+        "When a heart focuses on what is missing, it becomes blind to the miracles already present. Gratitude cleanses the eyes of the soul to see God’s hand in every season."
+      ],
+      body: [
+        "Thanksgiving is not merely a response to good things; it is a command and a weapon. In every situation—whether pleasant or painful—God asks us to give thanks because He is working all things together for our good.",
+        "A grateful heart cannot be bound by bitterness or murmuring. As you thank God today for His mercy, protection, salvation, and provision, the atmosphere around your life shifts.",
+        "Do not wait until everything is perfect before you thank Him. Enter His gates today with thanksgiving and watch His peace guard your heart and mind."
+      ],
+      action: "Take a moment now to list five things you thank God for today.",
+      prayer: "Heavenly Father, I thank You for life, redemption, grace, and daily provision. Forgive me for murmuring and complaining. I choose to have a grateful heart in all circumstances, knowing that Your will is perfected in me through Christ Jesus. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-21",
+      dayLabel: "21st Dec",
+      dateFull: "Monday, 21st December 2026",
+      title: "Daily Dose: Anchored in Hope and Trust",
+      topic: "Hope and Trust in God",
+      scriptures: [
+        {
+          ref: "Jeremiah 17:7-8 (KJV)",
+          text: "Blessed is the man that trusteth in the LORD, and whose hope the LORD is. For he shall be as a tree planted by the waters, and that spreadeth out her roots by the river, and shall not see when heat cometh, but her leaf shall be green; and shall not be careful in the year of drought, neither shall cease from yielding fruit."
+        },
+        {
+          ref: "Romans 15:13 (KJV)",
+          text: "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."
+        }
+      ],
+      quote: "Trust is not a passive wish; it is resting your entire weight on the character of God.",
+      story: [
+        "Trees planted by rivers survive drought not because they have no sun, but because their roots have found a deeper water supply. Trusting God roots your life in the One who never runs dry."
+      ],
+      body: [
+        "When circumstances look uncertain, human hope wavers. But hope in God is an anchor for the soul, both sure and stedfast.",
+        "Trusting God means refusing to lean on your own understanding and acknowledging Him in all your ways so He can direct your paths (Proverbs 3:5-6).",
+        "Even when answers tarry, hope in God keeps your heart alive. He is faithful who promised; He will not disappoint those who put their hope in Him."
+      ],
+      action: "Release your anxiety to God right now and choose to trust His timing.",
+      prayer: "Father, You are the God of hope. I anchor my soul in You today. I refuse to be shaken by fear or uncertainty. Fill me with all joy and peace in believing, and keep me fruitful even in dry seasons, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-22",
+      dayLabel: "22nd Dec",
+      dateFull: "Tuesday, 22nd December 2026",
+      title: "Daily Dose: Let God Fight While You Yield",
+      topic: "Leaving God to Fight While You Yield to Him",
+      scriptures: [
+        {
+          ref: "Exodus 14:14 (KJV)",
+          text: "The LORD shall fight for you, and ye shall hold your peace."
+        },
+        {
+          ref: "2 Chronicles 20:17 (KJV)",
+          text: "Ye shall not need to fight in this battle: set yourselves, stand ye still, and see the salvation of the LORD with you, O Judah and Jerusalem: fear not, nor be dismayed; to morrow go out against them: for the LORD will be with you."
+        }
+      ],
+      quote: "Not every battle is yours to fight by fleshly anger; some battles are won by yielding to God’s strategy.",
+      story: [
+        "Jehoshaphat faced a vast army, yet God commanded him to appoint singers to praise ahead of the warriors. As they worshipped, God set ambushments against the enemy, and victory came without human swordplay."
+      ],
+      body: [
+        "In spiritual warfare, many burn out because they fight with human strength, revenge, and anxiety. God says, “Be still, and know that I am God.”",
+        "Yielding to God does not mean laziness; it means obeying His instruction completely and letting Him handle what only He can handle.",
+        "When you surrender your reputation, your battles, and your vengeance to God, He goes ahead of you to make crooked places straight."
+      ],
+      action: "Stop wrestling in your mind today; speak peace over the situation and let God arise.",
+      prayer: "Lord of Hosts, I surrender every battle I have been fighting in my own strength. I hold my peace and obey Your leading. Fight for me and establish my victory, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-23",
+      dayLabel: "23rd Dec",
+      dateFull: "Wednesday, 23rd December 2026",
+      title: "Daily Dose: Obedience Always Pays",
+      topic: "Obedience to God’s Instruction Pays",
+      scriptures: [
+        {
+          ref: "1 Samuel 15:22 (KJV)",
+          text: "And Samuel said, Hath the LORD as great delight in burnt offerings and sacrifices, as in obeying the voice of the LORD? Behold, to obey is better than sacrifice, and to hearken than the fat of rams."
+        },
+        {
+          ref: "Deuteronomy 28:1-2 (KJV)",
+          text: "And it shall come to pass, if thou shalt hearken diligently unto the voice of the LORD thy God, to observe and to do all his commandments which I command thee this day, that the LORD thy God will set thee on high above all nations of the earth: And all these blessings shall come on thee, and overtake thee, if thou shalt hearken unto the voice of the LORD thy God."
+        }
+      ],
+      quote: "Obedience may look costly in the moment, but it always pays in the long run.",
+      story: [
+        "Peter laboured all night and caught nothing, yet at the word of Jesus he cast the net again. His obedience turned an empty boat into an overflowing harvest."
+      ],
+      body: [
+        "Partial obedience is still disobedience. God is not primarily after religious activities; He desires a heart that hears and obeys His voice.",
+        "Many blessings are not withheld by God; they are blocked by our refusal to follow His instructions, even small ones.",
+        "When you obey God promptly and completely, He opens doors no man can shut and commands blessings to overtake you."
+      ],
+      action: "Identify one instruction God has given you that you have delayed; obey it today.",
+      prayer: "Father, forgive me for delaying and rationalizing Your instructions. Give me a willing and obedient heart. I choose to obey You promptly, knowing that obedience pays and Your blessings will overtake me. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-24",
+      dayLabel: "24th Dec",
+      dateFull: "Thursday, 24th December 2026",
+      title: "Daily Dose: Keep Your Fire Burning",
+      topic: "Keeping Your Fire Burning",
+      scriptures: [
+        {
+          ref: "Leviticus 6:13 (KJV)",
+          text: "The fire shall ever be burning upon the altar; it shall never go out."
+        },
+        {
+          ref: "2 Timothy 1:6 (KJV)",
+          text: "Wherefore I put thee in remembrance that thou stir up the gift of God, which is in thee by the putting on of my hands."
+        }
+      ],
+      quote: "An altar that is neglected grows cold; a fire that is not stirred will eventually die out.",
+      story: [
+        "In the old temple, the priests had to tend the fire day and night—removing ashes, adding wood, and watching the flame. The fire did not stay ablaze by accident; it was kept by diligence."
+      ],
+      body: [
+        "Spiritual fire is sustained through the secret place—prayer, the Word, fasting, worship, and obedience. If you neglect these, your passion for God can quietly cool.",
+        "Many are busy for God externally while their personal altar is empty internally. God is looking for vessels whose hearts are still burning for Him.",
+        "Stir up the gift of God within you today. Fan the flame through prayer, devotion, and fellowship with the Holy Spirit."
+      ],
+      action: "Return to your secret place today—set aside time for prayer and worship.",
+      prayer: "Holy Spirit, rekindle the fire on my altar. Remove every coldness, distraction, and apathy. I stir up Your gift within me and refuse to let my fire go out, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-25",
+      dayLabel: "25th Dec",
+      dateFull: "Friday, 25th December 2026",
+      title: "Daily Dose: You Need Living Water to Fulfill Destiny",
+      topic: "You Need Living Water to Fulfill Destiny",
+      scriptures: [
+        {
+          ref: "John 4:14 (KJV)",
+          text: "But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life."
+        },
+        {
+          ref: "Jeremiah 2:13 (KJV)",
+          text: "For my people have committed two evils; they have forsaken me the fountain of living waters, and hewed them out cisterns, broken cisterns, that can hold no water."
+        }
+      ],
+      quote: "You cannot fulfill a divine destiny on dry ground; you must drink from the Fountain of Living Water.",
+      story: [
+        "A traveller carrying a heavy assignment across a desert will faint unless he keeps drinking fresh water. Earthly cisterns dry up; only the Fountain of Living Water never fails."
+      ],
+      body: [
+        "Jesus is the Living Water. Without an ongoing drink of His Spirit and Word, you will run empty in life and ministry.",
+        "Do not forsake the Fountain for broken cisterns of the world—human approval, money, or temporary pleasures cannot sustain destiny.",
+        "Today, come to Jesus with thirst. Let His Spirit fill you so you can overflow to others and fulfill the purpose of God for your generation."
+      ],
+      action: "Come to Jesus afresh today and ask the Holy Spirit to fill you.",
+      prayer: "Lord Jesus, You are the Fountain of Living Waters. I turn away from broken cisterns and drink from You today. Fill me with Your Spirit so I can fulfill my divine destiny and never thirst again. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-26",
+      dayLabel: "26th Dec",
+      dateFull: "Saturday, 26th December 2026",
+      title: "Daily Dose: Living Water (Part 1) — The Well Within",
+      topic: "Living Water Part 1",
+      scriptures: [
+        {
+          ref: "John 7:38-39 (KJV)",
+          text: "He that believeth on me, as the scripture hath said, out of his belly shall flow rivers of living water. (But this spake he of the Spirit, which they that believe on him should receive: for the Holy Ghost was not yet given; because that Jesus was not yet glorified.)"
+        },
+        {
+          ref: "Isaiah 12:3 (KJV)",
+          text: "Therefore with joy shall ye draw water out of the wells of salvation."
+        }
+      ],
+      quote: "The Holy Spirit is not only with you; He is to be a well of living water within you.",
+      story: [
+        "The woman at the well drew water every day, yet remained thirsty. Jesus showed her that the real need is not an external well, but an internal spring."
+      ],
+      body: [
+        "Living Water Part 1 is about recognizing the Holy Spirit as the eternal spring placed within every believer.",
+        "With joy, you can draw water from the wells of salvation. Praise, thanksgiving, and faith open the deep springs of the Spirit within your heart.",
+        "Stop looking only outside for help; the Spirit of God resides inside you. Stir up His presence within and watch rivers of life flow out."
+      ],
+      action: "Spend time in joyful worship today and draw from the well of salvation within.",
+      prayer: "Father, thank You for giving me the Holy Spirit. I draw with joy from the wells of salvation. Let the rivers of living water flow from my innermost being, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-27",
+      dayLabel: "27th Dec",
+      dateFull: "Sunday, 27th December 2026",
+      title: "Daily Dose: Living Water (Part 2) — Rivers of Overflow",
+      topic: "Living Water Part 2",
+      scriptures: [
+        {
+          ref: "Ezekiel 47:9 (KJV)",
+          text: "And it shall come to pass, that every thing that liveth, which moveth, whithersoever the rivers shall come, shall live: and there shall be a very great multitude of fish, because these waters shall come thither: for they shall be healed; and every thing shall live whither the river cometh."
+        },
+        {
+          ref: "John 7:38 (KJV)",
+          text: "He that believeth on me, as the scripture hath said, out of his belly shall flow rivers of living water."
+        }
+      ],
+      quote: "When living water flows through you, barrenness turns into fruitfulness and dead places come alive.",
+      story: [
+        "Ezekiel saw a river flowing from the sanctuary. Wherever the river went, dead waters were healed, fish lived in abundance, and trees bore fruit every month."
+      ],
+      body: [
+        "Living Water Part 2 is about overflow and impact. God never intended for you to be a stagnant pond; He wants you to be a river of blessing to your family, community, and nation.",
+        "When the river of the Spirit flows through you, people, situations, and destinies around you receive life and healing.",
+        "Do not block the flow through unforgiveness, sin, or fear. Yield to the Holy Spirit so that everything you touch comes alive."
+      ],
+      action: "Ask God to make you a channel of His river to someone around you today.",
+      prayer: "Heavenly Father, make me a river of living water. Let Your Spirit flow through me to heal, restore, and bring life to dry places around me. Use me for Your glory, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-28",
+      dayLabel: "28th Dec",
+      dateFull: "Monday, 28th December 2026",
+      title: "Daily Dose: How to Remain Steadfast",
+      topic: "How to Remain Steadfast",
+      scriptures: [
+        {
+          ref: "1 Corinthians 15:58 (KJV)",
+          text: "Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord."
+        },
+        {
+          ref: "Hebrews 10:23 (KJV)",
+          text: "Let us hold fast the profession of our faith without wavering; (for he is faithful that promised;)"
+        }
+      ],
+      quote: "Steadfastness is holding firmly to God and His Word when everything around you shakes.",
+      story: [
+        "A lighthouse does not move because the sea is stormy; its light shines brightest in the dark. God calls us to be immovable in Him."
+      ],
+      body: [
+        "To remain steadfast, you must build your life on the rock of God’s Word, stay in fellowship with believers, and keep your eyes on Jesus.",
+        "Storms will come, but those who endure to the end shall be saved. Do not abandon your post or your faith in the heat of trial.",
+        "Your labour in the Lord is never in vain. Keep abounding in His work, knowing He rewards those who diligently seek Him."
+      ],
+      action: "Anchor your day in the Word and refuse to waver in unbelief.",
+      prayer: "Father, strengthen me to remain steadfast and unmoveable. Keep my eyes fixed on Jesus and my heart firmly established in Your Word. I will not give up, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-29",
+      dayLabel: "29th Dec",
+      dateFull: "Tuesday, 29th December 2026",
+      title: "Daily Dose: God Cannot Use a Mediocre — Be Ready",
+      topic: "God Cannot Use a Mediocre, Be Ready",
+      scriptures: [
+        {
+          ref: "2 Timothy 2:15 (KJV)",
+          text: "Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth."
+        },
+        {
+          ref: "2 Timothy 2:20-21 (KJV)",
+          text: "But in a great house there are not only vessels of gold and of silver, but also of wood and of earth; and some to honour, and some to dishonour. If a man therefore purge himself from these, he shall be a vessel unto honour, sanctified, and meet for the master’s use, and prepared unto every good work."
+        }
+      ],
+      quote: "Excellence in the Kingdom is not pride; it is readiness for the Master’s use.",
+      story: [
+        "A builder does not use cracked, dirty stones for the foundation of a palace. God seeks prepared, purified, and diligent vessels for His greatest works."
+      ],
+      body: [
+        "Mediocrity is not just laziness; it is an insult to the God who gave you His Spirit and His Word. God cannot use a vessel that is half-hearted or unprepared.",
+        "Be ready by purging yourself from sin, studying the Word diligently, and sharpening your skills for the Lord.",
+        "Do not wait until the last moment to prepare. God is looking for workmen and women who are ready for every good work."
+      ],
+      action: "Evaluate one area where you have been giving God second-best and upgrade it today.",
+      prayer: "Lord, deliver me from every form of mediocrity and spiritual laziness. Purge me and prepare me as a vessel of honour, ready for Your Master’s use and every good work, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-30",
+      dayLabel: "30th Dec",
+      dateFull: "Wednesday, 30th December 2026",
+      title: "Daily Dose: Apply Wisdom with Intentionality in Serving God",
+      topic: "Apply Wisdom with Intentionality in Serving God",
+      scriptures: [
+        {
+          ref: "Proverbs 4:7 (KJV)",
+          text: "Wisdom is the principal thing; therefore get wisdom: and with all thy getting get understanding."
+        },
+        {
+          ref: "Colossians 3:23 (KJV)",
+          text: "And whatsoever ye do, do it heartily, as to the Lord, and not unto men;"
+        }
+      ],
+      quote: "Passion moves you, but wisdom and intentionality position your passion for lasting fruit.",
+      story: [
+        "A farmer does not scatter seed carelessly on rocks; he prepares soil, watches seasons, and waters with intention. Serving God requires both a burning heart and a wise mind."
+      ],
+      body: [
+        "God values wisdom. Serving Him aimlessly or carelessly wastes the gifts He placed in your hands.",
+        "Apply wisdom in your relationships, resources, time, and ministry. Be intentional about how you serve—plan well, stay accountable, and work heartily as unto the Lord.",
+        "When you combine prayer with strategy and spiritual intelligence, your service becomes fruitful and pleasing to God."
+      ],
+      action: "Plan one specific, intentional action for God today.",
+      prayer: "Father, give me wisdom and understanding. Help me serve You with intentionality, excellence, and a pure heart, doing all things heartily as unto You, in Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    },
+    {
+      date: "2026-12-31",
+      dayLabel: "31st Dec",
+      dateFull: "Thursday, 31st December 2026",
+      title: "Daily Dose: Finishing the Year in His Love & Gratitude",
+      topic: "Crossing Over in His Love and Faithfulness",
+      scriptures: [
+        {
+          ref: "Psalm 65:11 (KJV)",
+          text: "Thou crownest the year with thy goodness; and thy paths drop fatness."
+        },
+        {
+          ref: "Lamentations 3:22-23 (KJV)",
+          text: "It is of the LORD’S mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."
+        }
+      ],
+      quote: "Crossing over into a new season requires a heart of gratitude, a clean slate of repentance, and an altar of renewed consecration.",
+      story: [
+        "Before every great dawn, the night must be surrendered to God. As this year closes, we do not cross over with the baggage of the past; we cross over with thanksgiving and fresh fire."
+      ],
+      body: [
+        "As 2026 ends today, pause to thank God for His faithfulness, mercy, and preservation throughout the year.",
+        "Forgive yourself and others; lay every regret and every burden on the altar. Do not carry old weights into the new season.",
+        "Reconsecrate yourself to God. Ask for fresh grace, renewed vision, and living water for the year ahead."
+      ],
+      action: "Write down three major testimonies from 2026 and present your heart afresh to God for the new year.",
+      prayer: "Faithful Father, thank You for crowning 2026 with Your goodness. I surrender the past and receive Your mercy. As I step into the new season, keep me in Your love, obedience, and fire. In Jesus’ name. Amen.",
+      signature: "FSM Devotional!!!"
+    }
+  ];
+
+  var activeIndex = 0;
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderDayButtons() {
+    daysBox.innerHTML = DEVOTIONALS.map(function (d, i) {
+      return (
+        '<button class="dev-day-btn' +
+        (i === activeIndex ? " active" : "") +
+        '" data-idx="' +
+        i +
+        '">' +
+        d.dayLabel +
+        " <small>" +
+        esc(d.topic.slice(0, 18)) +
+        (d.topic.length > 18 ? "…" : "") +
+        "</small></button>"
+      );
+    }).join("");
+
+    daysBox.querySelectorAll(".dev-day-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeIndex = +btn.dataset.idx;
+        renderDayButtons();
+        renderActiveDevotional();
+      });
+    });
+  }
+
+  function renderActiveDevotional() {
+    var d = DEVOTIONALS[activeIndex];
+    if (!d) return;
+
+    var scripturesHtml = d.scriptures
+      .map(function (s) {
+        return (
+          '<div class="dev-scripture-item">' +
+          "<p>“" +
+          esc(s.text) +
+          "”</p>" +
+          "<cite>— " +
+          esc(s.ref) +
+          "</cite></div>"
+        );
+      })
+      .join("");
+
+    var storyHtml = d.story
+      .map(function (p) {
+        return "<p>" + esc(p) + "</p>";
+      })
+      .join("");
+
+    var bodyHtml = d.body
+      .map(function (p) {
+        return "<p>" + esc(p) + "</p>";
+      })
+      .join("");
+
+    reader.innerHTML =
+      '<div class="dev-meta-row">' +
+      '<span class="dev-date-badge">' +
+      esc(d.dateFull) +
+      "</span>" +
+      '<span class="dev-brand-tag">FSM Daily Dose</span>' +
+      "</div>" +
+      '<h3 class="dev-title">' +
+      esc(d.title) +
+      "</h3>" +
+      '<p class="dev-topic">Topic: ' +
+      esc(d.topic) +
+      "</p>" +
+      '<div class="dev-scripture-block">' +
+      "<h4>Bible Reference</h4>" +
+      scripturesHtml +
+      "</div>" +
+      '<div class="dev-quote">' +
+      esc(d.quote) +
+      "</div>" +
+      '<div class="dev-story">' +
+      storyHtml +
+      "</div>" +
+      '<div class="dev-body">' +
+      bodyHtml +
+      "</div>" +
+      '<div class="dev-callout">' +
+      esc(d.action) +
+      "</div>" +
+      '<div class="dev-prayer">' +
+      "<h4>🙏 Prayer</h4>" +
+      "<p>" +
+      esc(d.prayer) +
+      "</p>" +
+      "</div>" +
+      '<div class="dev-signature">' +
+      esc(d.signature) +
+      "</div>";
+  }
+
+  renderDayButtons();
+  renderActiveDevotional();
+})();
