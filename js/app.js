@@ -149,6 +149,13 @@ var POD = [
     "",
     "https://audiomack.com/embed/evangelist-adebayo-sunday-israel/song/vision-a-need-for-revival"
   ]
+    [
+    "Gratitude Opens Doors",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/6b252aeb093ac"
+  ],
 ];
 
 /* Daily Devotionals: [title, scripture/source, duration-seconds] */
