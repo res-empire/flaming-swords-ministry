@@ -1,14 +1,14 @@
 /* =========================================================
    FLAMING SWORDS MINISTRY — APP SCRIPT
    1. CONFIG
-   2. CONTENT DATA (10 Audiomack Podcasts)
+   2. CONTENT DATA (Podcasts, Hymns, Devotionals, Blog)
    3. HELPERS
    4. LINK BINDINGS (WhatsApp / Telegram)
    5. EMBEDS (YouTube / Mixlr)
    6. RENDER MANDATES
    7. RENDER BLOG
    8. MWS COUNTDOWN
-   9. MEDIA TABS & PLAYER (Podcasts + Daily Hymnals only)
+   9. MEDIA TABS & PLAYER (Podcasts + Daily Hymnals)
    10. ANIMATIONS & PARALLAX
    11. SCROLL PROGRESS
    12. INTERSECTION OBSERVER (REVEAL)
@@ -873,10 +873,14 @@ function updatePlayer() {
   if (t1) t1.textContent = mmss(pos);
 }
 
-/* Download list */
+/* Download list — FIXED: map HYMNS objects into rows */
 var dlBox = $("#dl");
 if (dlBox) {
-  dlBox.innerHTML = POD.concat(DEV, HYM)
+  var hymnDownloadRows = HYMNS.map(function (h) {
+    return [h.title, h.hymnalNo + " · " + h.dayLabel];
+  });
+
+  dlBox.innerHTML = POD.concat(DEV, hymnDownloadRows)
     .map(function (t) {
       return (
         '<div class="row"><div class="t"><b>' +
