@@ -477,6 +477,28 @@ function ico(name) {
   return '<svg><use href="#' + name + '"/></svg>';
 }
 
+function getDriveUrls(input) {
+  if (!input || input.indexOf("PASTE_") === 0) {
+    return { preview: "", download: "" };
+  }
+
+  var id = input;
+
+  /* If user pasted a full Google Drive link, extract the file ID */
+  var match = input.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (match && match[1]) {
+    id = match[1];
+  } else {
+    var idMatch = input.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (idMatch && idMatch[1]) id = idMatch[1];
+  }
+
+  return {
+    preview: "https://drive.google.com/file/d/" + id + "/preview",
+    download: "https://drive.google.com/uc?export=download&id=" + id
+  };
+}
+
 /* =========================================================
    4. LINK BINDINGS — WHATSAPP / TELEGRAM
    ========================================================= */
