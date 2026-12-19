@@ -8,7 +8,7 @@
    6. RENDER MANDATES
    7. RENDER BLOG
    8. MWS COUNTDOWN
-   9. MEDIA TABS & PLAYER (Podcasts + Daily Hymnals)
+   9. MEDIA TABS & PLAYER (Podcasts with Back/Next + Daily Hymnals)
    10. ANIMATIONS & PARALLAX
    11. SCROLL PROGRESS
    12. INTERSECTION OBSERVER (REVEAL)
@@ -111,7 +111,7 @@ var POD = [
     "",
     "https://audiomack.com/embed/flaming-swords/song/we-raise-our-sound"
   ],
-    [
+  [
     "Worship the Lord",
     "Flaming Swords · Audiomack",
     252,
@@ -604,7 +604,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* =========================================================
-   9. MEDIA TABS & PLAYER (Podcasts + Daily Hymnals)
+   9. MEDIA TABS & PLAYER (Podcasts with Back/Next + Daily Hymnals)
    ========================================================= */
 var TABS = [
     ["pod", "Podcasts"],
@@ -646,13 +646,18 @@ function drawTabs() {
   });
 }
 
-function buildAudiomackIframe(item) {
+function buildAudiomackIframe(item, autoplay) {
+  if (!item || !item[4]) return "";
+  var src = item[4];
+  if (autoplay) {
+    src += (src.indexOf("?") === -1 ? "?" : "&") + "autoplay=true";
+  }
   return (
     '<iframe src="' +
-    item[4] +
+    src +
     '" scrolling="no" width="100%" height="252" frameborder="0" title="' +
     item[0] +
-    '"></iframe>'
+    '" allow="autoplay; encrypted-media"></iframe>'
   );
 }
 
@@ -665,12 +670,10 @@ function drawPanel(fresh) {
 
   /* Audiomack player slot at top of Podcasts tab */
   if (tab === "pod") {
-    var activePod =
-      cur && cur.k === "pod" && cur.t && cur.t[4]
-        ? cur.t
-        : POD.find(function (p) {
-            return p[4];
-          });
+    var activeIdx =
+      cur && cur.k === "pod" && typeof cur.i === "number" ? cur.i : 0;
+    if (activeIdx < 0 || activeIdx >= POD.length) activeIdx = 0;
+    var activePod = POD[activeIdx] || POD[0];
 
     html +=
       '<div class="am-featured">' +
@@ -678,8 +681,14 @@ function drawPanel(fresh) {
       (activePod ? " · " + activePod[0].toUpperCase() : "") +
       "</span></div>" +
       '<div id="amEmbedBox" class="am-embed-box">' +
-      (activePod ? buildAudiomackIframe(activePod) : "") +
-      "</div></div>";
+      (activePod ? buildAudiomackIframe(activePod, playing) : "") +
+      "</div>" +
+      '<div class="am-controls">' +
+      '<button type="button" class="am-nav-btn" data-prev>← Back</button>' +
+      '<span class="am-count">' + (activeIdx + 1) + " / " + POD.length + "</span>" +
+      '<button type="button" class="am-nav-btn" data-next>Next →</button>' +
+      "</div>" +
+      "</div>";
   }
 
   /* ===== DAILY HYMNALS (SYNCED WITH DEVOTIONALS) ===== */
@@ -775,17 +784,33 @@ function drawPanel(fresh) {
       selectItem(tab, +b.dataset.i);
     };
   });
+
+  /* Back / Next buttons for Audiomack podcasts */
+  $$("#panel [data-prev], #panel [data-next]").forEach(function (btn) {
+    btn.onclick = function () {
+      var isNext = btn.hasAttribute("data-next");
+      var idx = cur && cur.k === "pod" && typeof cur.i === "number" ? cur.i : 0;
+      var target = isNext
+        ? (idx + 1) % POD.length
+        : (idx - 1 + POD.length) % POD.length;
+
+      stopPlayback();
+      cur = { k: "pod", i: target, t: POD[target] };
+      playing = true;
+
+      var p = $("#player");
+      if (p) p.hidden = true;
+
+      drawPanel(true);
+    };
+  });
 }
 
 function selectItem(key, index) {
   var item = getTabData(key)[index];
 
-  /* Audiomack embedded podcast */
+  /* Audiomack embedded podcast — always reload & attempt autoplay */
   if (item && item[4]) {
-    if (cur && cur.k === key && cur.i === index) {
-      return;
-    }
-
     stopPlayback();
     cur = { k: key, i: index, t: item };
     playing = true;
@@ -887,7 +912,7 @@ function updatePlayer() {
   if (t1) t1.textContent = mmss(pos);
 }
 
-/* Download list — FIXED: map HYMNS objects into rows */
+/* Download list — maps HYMNS objects into rows */
 var dlBox = $("#dl");
 if (dlBox) {
   var hymnDownloadRows = HYMNS.map(function (h) {
