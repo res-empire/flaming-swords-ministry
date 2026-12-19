@@ -641,7 +641,8 @@ setInterval(updateCountdown, 1000);
    ========================================================= */
 var TABS = [
     ["pod", "Podcasts"],
-    ["hym", "Daily Hymnals"]
+    ["hym", "Daily Hymnals"],
+    ["lib", "Library"]
   ],
   cur = null,
   tab = "pod",
