@@ -119,6 +119,13 @@ var POD = [
     "https://audiomack.com/embed/flaming-swords/song/worship-the-lord"
   ],
   [
+    "The Power of the Lord",
+    "Flaming Swords · Audiomack",
+    252,
+    "",
+    "https://audiomack.com/embed/flaming-swords/song/the-power-of-the-lord"
+  ],
+  [
     "Goliath: The Must-Defeated Enemy",
     "Evangelist Adebayo Sunday Israel",
     252,
