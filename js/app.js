@@ -801,14 +801,46 @@ function drawPanel(fresh) {
     return;
   }
 
-      $$("#panel [data-hymn]").forEach(function (b) {
-      b.onclick = function () {
-        var idx = +b.dataset.hymn;
-        cur = { k: "hym", i: idx, t: HYMNS[idx] };
-        drawPanel(true);
-      };
-    });
+     /* ===== LIBRARY TAB (GOOGLE DRIVE BOOKS) ===== */
+  if (tab === "lib") {
+    if (!BOOKS || !BOOKS.length) {
+      panel.innerHTML =
+        '<div class="txt"><h3>Library</h3><p>No books have been added yet. Check back soon.</p></div>';
+      return;
+    }
 
+    html +=
+      '<div class="library-sec" style="margin-top:0;padding-top:0;border-top:0">' +
+      '<div class="books-grid">' +
+      BOOKS.map(function (b) {
+        var urls = getDriveUrls(b.driveId);
+        var coverStyle = b.cover
+          ? "background-image:url('" + b.cover + "')"
+          : "";
+
+        return (
+          '<article class="book-card">' +
+          '<div class="book-cover" style="' + coverStyle + '"></div>' +
+          '<div class="book-body">' +
+          "<small>" + (b.category || "Library") + "</small>" +
+          "<h4>" + b.title + "</h4>" +
+          "<p>" + (b.description || "") + "</p>" +
+          '<div class="book-actions">' +
+          (urls.preview
+            ? '<a class="btn sm" href="' + urls.preview + '" target="_blank" rel="noopener">Read Online</a>'
+            : "") +
+          (urls.download
+            ? '<a class="btn sm ghost-dark" href="' + urls.download + '" target="_blank" rel="noopener">Download</a>'
+            : "") +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }).join("") +
+      "</div>" +
+      "</div>";
+
+    panel.innerHTML = html;
     return;
   }
 
