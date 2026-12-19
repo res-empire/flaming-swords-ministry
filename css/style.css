@@ -862,7 +862,6 @@ footer,.site-footer{
 }
 .site-footer .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
-/* 1. CTA band: royal + diagonal stripes */
 .footer-cta{
   background:
     repeating-linear-gradient(
@@ -891,7 +890,6 @@ footer,.site-footer{
   gap:12px;
 }
 
-/* 2. Main footer: deep navy */
 .footer-main{
   background:linear-gradient(180deg,#08164A 0%,#0A1C59 100%);
   border-bottom:1px solid rgba(230,201,118,.16);
@@ -949,7 +947,6 @@ footer,.site-footer{
 .footer-col a:hover{color:var(--gold2)}
 .footer-loc{margin-top:8px;font-size:.86rem;color:#9AA7CC}
 
-/* 3. Bottom bar: darker striped contrast */
 .footer-bottom{
   background:
     repeating-linear-gradient(
@@ -1721,7 +1718,7 @@ html.js .card.rv.in:hover{
   .hpc-join-row{justify-content:center}
 }
 
-/* ===== AUDIOMACK PODCAST EMBED ===== */
+/* ===== AUDIOMACK / PODCAST PLAYER ===== */
 .am-featured{
   background:var(--card);
   border:1px solid var(--line);
@@ -1748,8 +1745,117 @@ html.js .card.rv.in:hover{
   border-radius:16px;
 }
 
+.am-hint{
+  margin:12px 0 0;
+  font-size:.88rem;
+  color:var(--mut);
+  text-align:center;
+  background:var(--bg2);
+  padding:8px 14px;
+  border-radius:10px;
+}
+
+.native-audio-box{
+  padding:8px 0;
+}
+.native-audio-box audio{
+  width:100%;
+  outline:none;
+}
+
+/* Back / Next Controls */
+.am-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+
+.am-nav-btn{
+  background:var(--navy);
+  color:#fff;
+  border:1px solid var(--navy);
+  border-radius:999px;
+  padding:9px 18px;
+  font-weight:700;
+  font-size:.86rem;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+
+.am-nav-btn:hover{
+  background:var(--gold);
+  color:var(--navy);
+  border-color:var(--gold);
+  transform:translateY(-1px);
+}
+
+.am-count{
+  font-weight:700;
+  font-size:.82rem;
+  color:var(--mut);
+}
+
 @media(max-width:620px){
   .am-featured{padding:16px}
+}
+
+/* ===== DAILY HYMNALS READER ===== */
+.hymn-reader{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:20px;
+  padding:30px 34px;
+  margin-bottom:28px;
+  box-shadow:0 24px 50px -30px rgba(8,22,74,.35);
+}
+
+.hymn-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.hymn-lyrics{
+  font-family:var(--serif);
+  font-size:1.28rem;
+  line-height:1.8;
+  color:var(--ink);
+  margin-top:16px;
+}
+.hymn-lyrics p{
+  margin-bottom:14px;
+}
+.hymn-lyrics p:last-child{
+  margin-bottom:0;
+}
+
+.hymn-copyright{
+  font-size:.86rem;
+  color:var(--mut);
+  margin-top:14px;
+  font-style:italic;
+}
+
+.hymn-list .row .ic{
+  background:var(--gold2);
+  color:var(--navy);
+  border-color:var(--gold2);
+}
+
+@media(max-width:860px){
+  .hymn-reader{
+    padding:22px 20px;
+  }
+  .hymn-lyrics{
+    font-size:1.12rem;
+  }
 }
 
 /* ===== DAILY DEVOTIONAL PAGE ===== */
@@ -1967,95 +2073,4 @@ html.js .card.rv.in:hover{
   .dev-story{padding:20px}
   .dev-prayer{padding:24px 20px}
   .dev-prayer p{font-size:1.12rem}
-}
-
-/* ===== DAILY HYMNALS READER ===== */
-.hymn-reader{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-top:4px solid var(--gold);
-  border-radius:20px;
-  padding:30px 34px;
-  margin-bottom:28px;
-  box-shadow:0 24px 50px -30px rgba(8,22,74,.35);
-}
-
-.hymn-meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-
-.hymn-lyrics{
-  font-family:var(--serif);
-  font-size:1.28rem;
-  line-height:1.8;
-  color:var(--ink);
-  margin-top:16px;
-}
-.hymn-lyrics p{
-  margin-bottom:14px;
-}
-.hymn-lyrics p:last-child{
-  margin-bottom:0;
-}
-
-.hymn-copyright{
-  font-size:.86rem;
-  color:var(--mut);
-  margin-top:14px;
-  font-style:italic;
-}
-
-.hymn-list .row .ic{
-  background:var(--gold2);
-  color:var(--navy);
-  border-color:var(--gold2);
-}
-
-@media(max-width:860px){
-  .hymn-reader{
-    padding:22px 20px;
-  }
-  .hymn-lyrics{
-    font-size:1.12rem;
-  }
-}
-
-/* ===== AUDIOMACK BACK / NEXT CONTROLS ===== */
-.am-controls{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:14px;
-  flex-wrap:wrap;
-}
-
-.am-nav-btn{
-  background:var(--navy);
-  color:#fff;
-  border:1px solid var(--navy);
-  border-radius:999px;
-  padding:9px 18px;
-  font-weight:700;
-  font-size:.86rem;
-  cursor:pointer;
-  transition:background .2s,color .2s,border-color .2s,transform .2s;
-}
-
-.am-nav-btn:hover{
-  background:var(--gold);
-  color:var(--navy);
-  border-color:var(--gold);
-  transform:translateY(-1px);
-}
-
-.am-count{
-  font-weight:700;
-  font-size:.82rem;
-  color:var(--mut);
 }
