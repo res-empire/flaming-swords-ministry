@@ -379,6 +379,38 @@ var HYMNS = [
   }
 ];
 
+/* Library / Books (Google Drive)
+   You can put EITHER the Google Drive file ID OR the full share link:
+   e.g. "1AbCdEfGhIjKlMnOpQrStUvWxYz"
+   or "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing"
+*/
+var BOOKS = [
+  {
+    title: "Spiritual Growth Foundations",
+    category: "Christian Living",
+    author: "Flaming Swords Library",
+    description: "A practical guide to building a consistent prayer altar, studying the Word, and growing in the Holy Spirit.",
+    cover: "assets/images/books/book-1.jpg",
+    driveId: "PASTE_GOOGLE_DRIVE_FILE_ID_OR_LINK_HERE"
+  },
+  {
+    title: "Prayer & Intercession Manual",
+    category: "Prayer",
+    author: "Flaming Swords Library",
+    description: "Scriptural prayer points and intercession guidelines for families, ministries, and personal breakthroughs.",
+    cover: "assets/images/books/book-2.jpg",
+    driveId: "PASTE_GOOGLE_DRIVE_FILE_ID_OR_LINK_HERE"
+  },
+  {
+    title: "Walking in Divine Obedience",
+    category: "Discipleship",
+    author: "Flaming Swords Library",
+    description: "Understanding obedience as the rent we pay for spiritual territory and how to walk in God’s will daily.",
+    cover: "assets/images/books/book-3.jpg",
+    driveId: "PASTE_GOOGLE_DRIVE_FILE_ID_OR_LINK_HERE"
+  }
+];
+
 /* Blog posts: [title, category, excerpt] */
 var POSTS = [
   [
