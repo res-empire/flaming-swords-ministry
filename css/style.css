@@ -2074,3 +2074,22 @@ html.js .card.rv.in:hover{
   .dev-prayer{padding:24px 20px}
   .dev-prayer p{font-size:1.12rem}
 }
+
+/* ===== BOOK ACTIONS (READ ONLINE / DOWNLOAD) ===== */
+.book-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:auto;
+  padding-top:10px;
+}
+
+.book-actions .btn{
+  margin-top:0;
+}
+
+@media(max-width:860px){
+  .book-actions{
+    justify-content:center;
+  }
+}
