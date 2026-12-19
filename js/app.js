@@ -801,6 +801,17 @@ function drawPanel(fresh) {
     return;
   }
 
+      $$("#panel [data-hymn]").forEach(function (b) {
+      b.onclick = function () {
+        var idx = +b.dataset.hymn;
+        cur = { k: "hym", i: idx, t: HYMNS[idx] };
+        drawPanel(true);
+      };
+    });
+
+    return;
+  }
+
   /* ===== DAILY HYMNALS TAB ===== */
   if (tab === "hym") {
     var activeHymn =
